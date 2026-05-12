@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Model Fitness +45</title>
+  <!-- ══ PWA — iPhone Install ══ -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MF +45">
+  <meta name="theme-color" content="#0c0c0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBjMGMwZiIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI1MDgiIGhlaWdodD0iNTA4IiByeD0iMTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5NmUiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iMC4zIi8+PHRleHQgeD0iMjU2IiB5PSIzMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5YTk2ZSIgbGV0dGVyLXNwYWNpbmc9Ii04Ij5NRjwvdGV4dD48L3N2Zz4=">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBjMGMwZiIvPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI1MDgiIGhlaWdodD0iNTA4IiByeD0iMTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5NmUiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iMC4zIi8+PHRleHQgeD0iMjU2IiB5PSIzMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5YTk2ZSIgbGV0dGVyLXNwYWNpbmc9Ii04Ij5NRjwvdGV4dD48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   TOKENS — dark / light
+══════════════════════════════════════════════════════ */
+:root {
+  --gold:#c9a96e; --gold-l:#e8d5b0; --gold-d:#7a6240; --gold-faint:rgba(201,169,110,0.09);
+  --blue:#4a7fa5;  --green:#4e9a6a;  --red:#c06040;
+  --green-l:#6dbd8a; --green-faint:rgba(78,154,106,0.12);
+
+  /* DARK — bianco puro sui nomi, bordi più netti */
+  --bg:#0c0c0f; --bg2:#111118; --bg3:#18181f; --bg4:#20202a;
+  --surface:#1c1c26; --surface2:#24243000;
+  --txt:#ffffff; --txt-2:#c8c3bc; --txt-3:#c9a96e;
+  --bdr:rgba(255,255,255,0.11); --bdr-s:rgba(201,169,110,0.3);
+  --shadow:0 4px 24px rgba(0,0,0,0.6);
+  --card-done-bg:rgba(78,154,106,0.16);
+  --card-done-bdr:rgba(78,154,106,0.5);
+  --stepper-bg:#111118;
+  --stepper-btn-bg:#2a2a3e; --stepper-btn-hover:#34344e; --stepper-btn-bdr:rgba(255,255,255,0.14);
+  --stepper-btn-color:#e0dbd4;
+  --input-bg:rgba(255,255,255,0.05);
+  --input-bdr:rgba(255,255,255,0.13);
+  --lbl-color:var(--gold);
+}
+
+/* LIGHT — grigio freddo, nero assoluto, superfici bianche */
+[data-theme="light"] {
+  --bg:#f2f4f6; --bg2:#e8eaed; --bg3:#dddfe2; --bg4:#d2d4d8;
+  --surface:#ffffff; --surface2:#f5f6f8;
+  --txt:#000000; --txt-2:#2a2a2a; --txt-3:#555555;
+  --bdr:rgba(0,0,0,0.18); --bdr-s:rgba(0,0,0,0.25);
+  --shadow:0 4px 20px rgba(0,0,0,0.08);
+  --card-done-bg:rgba(78,154,106,0.08);
+  --card-done-bdr:rgba(78,154,106,0.4);
+  --stepper-bg:#e6e8eb;
+  --stepper-btn-bg:#d0d2d7; --stepper-btn-hover:#c0c3c9; --stepper-btn-bdr:rgba(0,0,0,0.18);
+  --stepper-btn-color:#000000;
+  --input-bg:#ffffff;
+  --input-bdr:rgba(0,0,0,0.22);
+  --lbl-color:var(--gold-d);
+}
+
+/* ══════════════════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Barlow',sans-serif; font-size:16px; line-height:1.5;
+  min-height:100vh; transition:background 0.3s,color 0.3s;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
+
+/* ══════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════ */
+.hero{
+  background:var(--bg2);
+  border-bottom:1px solid var(--bdr);
+  padding:20px 20px 18px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,169,110,0.1),transparent 65%);
+}
+.hero-top{display:flex;justify-content:flex-end;margin-bottom:10px;}
+.theme-btn{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface2);border:1px solid var(--bdr);
+  border-radius:99px;padding:7px 14px;cursor:pointer;
+  font-family:'Barlow',sans-serif;font-size:12px;color:var(--txt-2);
+  transition:all 0.2s;
+}
+.theme-btn:hover{border-color:var(--gold-d);color:var(--gold);}
+.theme-icon{font-size:14px;}
+.hero h1{font-size:clamp(26px,7vw,48px);font-weight:300;letter-spacing:-1px;line-height:1.0;color:var(--txt);}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:13px;font-style:italic;letter-spacing:0.3px;color:var(--lbl-color);margin-top:6px;font-family:'Barlow',sans-serif;font-weight:300;}
+
+/* ══════════════════════════════════════════════════════
+   SESSION TABS
+══════════════════════════════════════════════════════ */
+.tabs{
+  background:var(--bg2);border-bottom:1px solid var(--bdr);
+  display:flex;position:sticky;top:0;z-index:100;
+  padding:0;gap:0;overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 18px;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--txt-3);border-bottom:2px solid transparent;white-space:nowrap;
+  transition:all 0.2s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.tab:hover{color:var(--txt-2);}
+.tab.on{color:#fff;border-bottom-color:var(--tab-accent,var(--gold));}
+.tab-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  background:var(--tab-accent,var(--gold));opacity:0.4;
+  transition:opacity 0.2s;
+}
+.tab.on .tab-dot{opacity:1;}
+.tab-badge{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;
+  background:transparent;border:1px solid var(--txt-3);
+  border-radius:99px;padding:1px 6px;color:var(--txt-3);
+}
+.tab.on .tab-badge{border-color:var(--tab-accent,var(--gold));color:var(--tab-accent,var(--gold));}
+
+/* ══════════════════════════════════════════════════════
+   PANELS
+══════════════════════════════════════════════════════ */
+.panel{display:none;padding:20px 16px 40px;}
+.panel.on{display:block;}
+
+/* ══════════════════════════════════════════════════════
+   SESSION HEADER
+══════════════════════════════════════════════════════ */
+.sess-head{
+  display:flex;align-items:center;gap:14px;
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:14px;padding:16px 20px;margin-bottom:16px;
+}
+.sess-badge{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;
+  flex-shrink:0;
+}
+.badge-a{background:linear-gradient(135deg,#7a5020,#c9a96e);color:#fff;}
+.badge-b{background:linear-gradient(135deg,#1e4a6a,#4a7fa5);color:#fff;}
+.badge-c{background:linear-gradient(135deg,#1a4a2a,#4e9a6a);color:#fff;}
+.sess-info h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;color:var(--txt);line-height:1.1;
+}
+.sess-info p{font-size:12px;color:var(--txt-2);margin-top:3px;letter-spacing:0.3px;}
+
+/* ── Progress bar — sticky ── */
+.progress-wrap{
+  position:sticky;
+  top:47px;
+  z-index:90;
+  background:var(--bg2);
+  padding:8px 16px 10px;
+  margin:0 -16px 16px;
+  border-bottom:1px solid var(--bdr);
+}
+.progress-label{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;
+}
+.progress-label span:first-child{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:3px;
+  text-transform:uppercase;color:var(--prog-color, var(--lbl-color));
+}
+.progress-label span:last-child{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:800;letter-spacing:1px;
+  color:var(--prog-color, var(--lbl-color));
+}
+.progress-bar{height:3px;background:var(--bdr);border-radius:99px;overflow:hidden;}
+.progress-fill{
+  height:100%;border-radius:99px;transition:width 0.4s ease;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold));
+}
+.progress-fill.blue{ background:linear-gradient(90deg,#1e4a6a,var(--blue)); }
+.progress-fill.green{ background:linear-gradient(90deg,#1a4a2a,var(--green)); }
+
+/* ══════════════════════════════════════════════════════
+   WARMUP
+══════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════
+   PRE SESSION — WARMUP CHIPS
+══════════════════════════════════════════════════════ */
+.warmup{ margin-bottom:20px; }
+
+.warmup-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:3px;
+  text-transform:uppercase;color:var(--lbl-color);
+  margin-bottom:12px;
+}
+
+.w-scroll{
+  display:flex;gap:10px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  margin:0 -16px;
+  padding:2px 10px 4px 0;
+}
+.w-scroll::-webkit-scrollbar{display:none;}
+
+.w-chip{
+  flex:0 0 75vw;max-width:300px;
+  scroll-snap-align:start;
+  background:var(--surface);
+  border:1px solid var(--bdr-s);
+  border-radius:12px;
+  padding:18px 18px 16px;
+  cursor:pointer;
+  transition:border-color 0.2s,transform 0.15s;
+  position:relative;overflow:hidden;
+}
+.w-chip::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);border-radius:99px 0 0 99px;
+}
+.w-chip:hover{ border-color:var(--gold-d); }
+.w-chip:active{ transform:scale(0.97); }
+
+.w-chip-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;font-weight:800;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--txt);
+  line-height:1.15;margin-bottom:7px;
+}
+.w-chip-dose{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--lbl-color);
+}
+
+.w-dots{
+  display:flex;justify-content:center;gap:7px;
+  margin-top:12px;
+}
+.w-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--bdr-s);
+  transition:background 0.25s,transform 0.25s;
+  flex-shrink:0;
+}
+.w-dot.on{ background:var(--gold);transform:scale(1.4); }
+
+
+/* ══════════════════════════════════════════════════════
+   SUPERSERIE DIVIDER
+══════════════════════════════════════════════════════ */
+.ss-divider{
+  display:flex;align-items:center;gap:10px;margin:6px 0;
+}
+.ss-divider-line{flex:1;height:1px;background:var(--bdr-s);}
+.ss-divider-label{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold-d);padding:4px 10px;
+  background:var(--gold-faint);border:1px solid var(--gold-d);
+  border-radius:99px;white-space:nowrap;
+}
+
+/* ══════════════════════════════════════════════════════
+   EXERCISE CARD  ← the star
+══════════════════════════════════════════════════════ */
+.ex-card{
+  background:var(--surface);
+  border:1px solid var(--bdr);
+  border-radius:14px;
+  margin-bottom:12px;
+  overflow:hidden;
+  transition:all 0.3s ease;
+  position:relative;
+}
+.ex-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  border-radius:99px 0 0 99px;
+  background:var(--accent-color, var(--gold));
+  transition:background 0.3s;
+}
+.ex-card.done{
+  background:var(--card-done-bg);
+  border-color:var(--card-done-bdr);
+  box-shadow:0 0 0 1px rgba(78,154,106,0.15) inset;
+}
+.ex-card.done::before{background:var(--green);}
+
+/* card header */
+.card-head{
+  padding:14px 16px 0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.card-num{
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--lbl-color);margin-bottom:4px;
+}
+.card-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:800;letter-spacing:0.3px;
+  text-transform:uppercase;
+  color:var(--txt);cursor:pointer;line-height:1.1;flex:1;
+  transition:color 0.2s;
+}
+.card-name:hover{color:var(--gold);}
+.ex-card.done .card-name{color:var(--txt-3);text-decoration:line-through;text-decoration-color:var(--green);}
+
+/* done button */
+.done-btn{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  border:2px solid var(--bdr);background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all 0.2s;color:var(--txt-3);
+  margin-top:-2px;
+}
+.done-btn:hover{border-color:var(--green);color:var(--green);}
+.ex-card.done .done-btn{
+  background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 0 12px rgba(78,154,106,0.4);
+}
+
+/* meta pills */
+.card-meta{display:flex;flex-wrap:wrap;gap:5px;padding:10px 16px 0;}
+.meta-pill{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:3px 10px;border-radius:5px;
+}
+.mp-gold{background:var(--gold-faint);border:1px solid var(--gold-d);color:var(--gold);}
+.mp-grey{background:var(--input-bg);border:1px solid var(--bdr);color:var(--txt-3);}
+
+/* card detail */
+.card-detail{
+  font-size:13px;color:var(--txt-2);line-height:1.5;
+  padding:8px 16px 0;
+}
+
+/* ── WEIGHT STEPPER ── */
+.card-log{padding:12px 16px 16px;}
+.log-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:900;letter-spacing:3px;
+  text-transform:uppercase;color:var(--lbl-color);margin-bottom:7px;
+  display:block;
+}
+
+.weight-stepper{
+  display:flex;align-items:center;
+  background:var(--stepper-bg);border-radius:12px;
+  border:1px solid var(--bdr);overflow:hidden;
+  height:60px;
+}
+.step-btn{
+  width:60px;height:60px;flex-shrink:0;
+  background:var(--stepper-btn-bg);border:none;cursor:pointer;
+  font-size:28px;font-weight:300;color:var(--stepper-btn-color);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;user-select:none;
+}
+.step-btn:hover{background:var(--stepper-btn-hover);color:var(--txt);}
+.step-btn:active{transform:scale(0.88);}
+.step-btn.minus{border-right:2px solid var(--stepper-btn-bdr);}
+.step-btn.plus{border-left:2px solid var(--stepper-btn-bdr);}
+.step-display{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:default;
+}
+.step-value{
+  font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;
+  color:var(--txt);line-height:1;letter-spacing:-0.5px;
+}
+.step-unit{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;color:var(--lbl-color);margin-top:2px;
+}
+
+/* inline edit */
+.step-display.editing .step-value{display:none;}
+.step-edit{
+  font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;
+  background:transparent;border:none;color:var(--gold);width:80px;text-align:center;
+  outline:none;display:none;
+}
+.step-display.editing .step-edit{display:block;}
+
+/* reps + note row */
+.log-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.log-field{display:flex;flex-direction:column;gap:5px;}
+.log-inp{
+  background:var(--input-bg);border:1px solid var(--input-bdr);
+  border-radius:12px;color:var(--txt);
+  height:46px;padding:0 14px;
+  font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:600;width:100%;
+  display:flex;align-items:center;
+  transition:border-color 0.2s,background 0.2s;
+  -webkit-appearance:none;
+}
+.log-inp:focus{outline:none;border-color:var(--gold-d);background:var(--gold-faint);}
+.log-inp::placeholder{color:var(--txt-3);font-size:13px;font-weight:400;font-family:'Barlow',sans-serif;}
+/* NOTE — identical dimensions, lighter typography */
+.log-inp.note{
+  font-size:14px;font-weight:400;
+  font-family:'Barlow',sans-serif;
+}
+[data-theme="light"] .log-inp{ color:#000; }
+.log-row3{margin-top:8px;}
+.flash-save{border-color:var(--green) !important;transition:border-color 0.1s !important;}
+
+/* ══════════════════════════════════════════════════════
+   DATA PANEL
+══════════════════════════════════════════════════════ */
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.data-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:18px 12px;border-radius:14px;border:1px solid var(--bdr);
+  cursor:pointer;font-family:'Barlow',sans-serif;transition:all 0.2s;
+  min-height:80px;background:var(--surface);
+}
+.data-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.data-btn .di{font-size:24px;}
+.data-btn .dt{font-size:13px;font-weight:500;color:var(--txt);}
+.data-btn .ds{font-size:11px;color:var(--txt-3);}
+.btn-export{border-color:var(--gold-d);}
+.btn-export:hover{background:var(--gold-faint);}
+.btn-import{border-color:var(--bdr-s);}
+.btn-import:hover{border-color:var(--blue);}
+.btn-reset{border-color:rgba(192,96,64,0.3);}
+.btn-reset:hover{background:rgba(192,96,64,0.08);}
+.data-wide{grid-column:1/-1;}
+#fileIn{display:none;}
+.status{
+  display:none;padding:12px 16px;border-radius:10px;font-size:13px;margin-top:10px;
+}
+.status.ok{background:rgba(78,154,106,0.12);color:#6dbd8a;border:1px solid rgba(78,154,106,0.3);}
+.status.err{background:rgba(192,96,64,0.12);color:#e8a090;border:1px solid rgba(192,96,64,0.3);}
+
+/* ── DATA DASHBOARD ── */
+.dash-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+.dash-box{
+  background:var(--surface);
+  border:1px solid var(--bdr);
+  border-radius:12px;
+  padding:16px 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:8px;
+  min-height:90px;
+}
+.dash-lbl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;font-weight:900;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--lbl-color);
+  line-height:1.3;
+}
+.dash-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:34px;font-weight:800;
+  color:var(--txt);line-height:1;
+}
+
+/* ══════════════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);
+  align-items:flex-end;justify-content:center;
+}
+@media(min-width:600px){.overlay{align-items:center;padding:20px;}}
+.overlay.on{display:flex;}
+.modal{
+  background:var(--bg2);border:1px solid var(--bdr-s);
+  border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+  animation:slideUp 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+@media(min-width:600px){.modal{border-radius:16px;animation:popIn 0.22s ease;}}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);}}
+.m-handle{width:36px;height:4px;background:var(--bdr);border-radius:99px;margin:12px auto 0;}
+@media(min-width:600px){.m-handle{display:none;}}
+.m-head{
+  padding:16px 20px 14px;border-bottom:1px solid var(--bdr);
+  position:sticky;top:0;background:var(--bg2);z-index:1;
+}
+.m-sess{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--lbl-color);margin-bottom:4px;}
+.m-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:600;color:var(--txt);line-height:1.2;padding-right:36px;}
+.m-close{
+  position:absolute;top:14px;right:16px;
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--bdr);
+  background:transparent;color:var(--txt-2);cursor:pointer;
+  font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.m-close:hover{border-color:var(--gold-d);color:var(--gold);}
+.m-body{padding:20px;}
+.m-sec{margin-bottom:20px;}
+.m-lbl{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--lbl-color);
+  padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:12px;
+}
+.m-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.m-tag{border-radius:99px;padding:4px 12px;font-size:12px;font-weight:500;}
+.mt-p{background:var(--gold-faint);border:1px solid var(--gold-d);color:var(--gold);}
+.mt-s{background:var(--input-bg);border:1px solid var(--bdr);color:var(--txt-3);}
+.m-steps{list-style:none;}
+.m-steps li{
+  display:flex;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--bdr);font-size:14px;color:var(--txt-2);line-height:1.55;
+}
+.m-steps li:last-child{border:none;}
+.snum{
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--gold-d);flex-shrink:0;margin-top:2px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;
+}
+.m-cues{background:var(--green-faint);border:1px solid rgba(78,154,106,0.25);border-radius:12px;padding:14px 16px;}
+.m-cues p{font-size:14px;color:var(--txt-2);padding:3px 0;}
+.m-cues p::before{content:'✦ ';color:var(--green-l);font-size:11px;}
+.m-errs{list-style:none;}
+.m-errs li{font-size:14px;color:var(--txt-2);padding:5px 0;display:flex;gap:8px;}
+.m-errs li::before{content:'✗';color:var(--red);flex-shrink:0;margin-top:1px;}
+.yt-link{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,0,0,0.07);border:1px solid rgba(255,60,60,0.25);
+  border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--txt);transition:all 0.2s;
+}
+.yt-link:hover{background:rgba(255,0,0,0.12);}
+.yt-ic{width:36px;height:36px;background:#ff0000;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:13px;}
+.yt-lbl{font-size:14px;font-weight:500;margin-bottom:2px;}
+.yt-ch{font-size:12px;color:var(--txt-2);}
+
+/* ══════════════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════════════ */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:20px;}
+@media(max-width:440px){.week-grid{grid-template-columns:repeat(4,1fr);}}
+.wday{background:var(--surface);border:1px solid var(--bdr);border-radius:10px;padding:10px 4px;text-align:center;}
+.wday.gym{border-color:rgba(201,169,110,0.4);background:var(--gold-faint);}
+.wday.run{border-color:rgba(74,127,165,0.35);background:rgba(74,127,165,0.07);}
+.wday-icon{font-size:15px;margin-bottom:3px;}
+.wday-name{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--txt-3);margin-bottom:3px;}
+.wday-lbl{font-size:11px;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.5px;}
+.wday.gym .wday-lbl{color:var(--gold);}
+.wday.run .wday-lbl{color:var(--blue);}
+.wday.rest .wday-lbl{color:var(--txt-3);}
+.hint-box{
+  background:var(--gold-faint);border:1px solid var(--bdr-s);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--txt-2);margin-bottom:16px;
+}
+.footer{padding:32px 20px;text-align:center;border-top:1px solid var(--bdr);}
+.footer p{font-size:12px;color:var(--txt-3);}
+.footer .g{font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--gold);letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="ov" onclick="bgC(event)">
+  <div class="modal">
+    <div class="m-handle"></div>
+    <div class="m-head">
+      <div class="m-sess" id="mSess"></div>
+      <div class="m-name" id="mName"></div>
+      <button class="m-close" onclick="closeM()">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-top">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+      <span class="theme-icon" id="themeIcon">☀️</span>
+      <span id="themeTxt">Light Mode</span>
+    </button>
+  </div>
+  <h1>Model <em>Fitness</em> +45</h1>
+  <p class="hero-sub">La forza è nulla senza il controllo.</p>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="tabs">
+  <button class="tab on" onclick="showTab('A',this)" style="--tab-accent:var(--gold)">
+    <span class="tab-dot"></span><span>Sessione A</span><span class="tab-badge" id="badgeA">0/8</span>
+  </button>
+  <button class="tab" onclick="showTab('B',this)" style="--tab-accent:var(--blue)">
+    <span class="tab-dot"></span><span>Sessione B</span><span class="tab-badge" id="badgeB">0/8</span>
+  </button>
+  <button class="tab" onclick="showTab('C',this)" style="--tab-accent:var(--green)">
+    <span class="tab-dot"></span><span>Sessione C</span><span class="tab-badge" id="badgeC">0/8</span>
+  </button>
+  <button class="tab" onclick="showTab('D',this)" style="--tab-accent:var(--txt-3)">
+    <span class="tab-dot"></span><span>Dati</span>
+  </button>
+</div>
+
+<!-- ══ PANEL A ══ -->
+<div class="panel on" id="panelA">
+  <div class="sess-head">
+    <div class="sess-badge badge-a">A</div>
+    <div class="sess-info">
+      <h2>Push Premium</h2>
+      <p>60–70 min · Petto Alto · Spalle · Tricipiti</p>
+    </div>
+  </div>
+  <div class="progress-wrap" style="--prog-color:var(--gold)">
+    <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctA">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="barA" style="width:0%"></div></div>
+  </div>
+  <div class="warmup">
+    <div id="warmA"></div>
+  </div>
+  <div class="hint-box">👆 Tocca il nome dell'esercizio per tecnica dettagliata + video YouTube</div>
+  <div id="cardsA"></div>
+</div>
+
+<!-- ══ PANEL B ══ -->
+<div class="panel" id="panelB">
+  <div class="sess-head">
+    <div class="sess-badge badge-b">B</div>
+    <div class="sess-info">
+      <h2>Pull V-Taper</h2>
+      <p>60–70 min · Schiena · Bicipiti · Core</p>
+    </div>
+  </div>
+  <div class="progress-wrap" style="--prog-color:var(--blue)">
+    <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctB">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill blue" id="barB" style="width:0%"></div></div>
+  </div>
+  <div class="warmup">
+    <div id="warmB"></div>
+  </div>
+  <div class="hint-box">👆 Tocca il nome dell'esercizio per tecnica dettagliata + video YouTube</div>
+  <div id="cardsB"></div>
+</div>
+
+<!-- ══ PANEL C ══ -->
+<div class="panel" id="panelC">
+  <div class="sess-head">
+    <div class="sess-badge badge-c">C</div>
+    <div class="sess-info">
+      <h2>Lower Funzionale</h2>
+      <p>60 min · Gambe · Glutei · Core — 100% Sostenibile</p>
+    </div>
+  </div>
+  <div class="progress-wrap" style="--prog-color:var(--green)">
+    <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctC">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill green" id="barC" style="width:0%"></div></div>
+  </div>
+  <div class="warmup">
+    <div id="warmC"></div>
+  </div>
+  <div class="hint-box">👆 Tocca il nome dell'esercizio per tecnica dettagliata + video YouTube</div>
+  <div id="cardsC"></div>
+</div>
+
+<!-- ══ PANEL DATI ══ -->
+<div class="panel" id="panelD">
+
+  <!-- Dashboard 3 box -->
+  <div class="dash-grid">
+    <div class="dash-box">
+      <div class="dash-lbl">ESERCIZI<br>REGISTRATI</div>
+      <div class="dash-val" id="stTotal">0</div>
+    </div>
+    <div class="dash-box">
+      <div class="dash-lbl">COMPLETATI<br>OGGI</div>
+      <div class="dash-val" id="stDone">0</div>
+    </div>
+    <div class="dash-box">
+      <div class="dash-lbl">SETTIMANA</div>
+      <div class="dash-val" id="stWeek">—</div>
+    </div>
+  </div>
+
+  <div class="data-grid">
+    <button class="data-btn btn-export" onclick="doExport()">
+      <div class="di">⬇️</div><div class="dt">Esporta Backup</div><div class="ds">.json scaricabile</div>
+    </button>
+    <button class="data-btn btn-import" onclick="document.getElementById('fileIn').click()">
+      <div class="di">⬆️</div><div class="dt">Importa Backup</div><div class="ds">seleziona .json</div>
+    </button>
+    <button class="data-btn btn-reset data-wide" onclick="doClear()">
+      <div class="di">🗑️</div><div class="dt" style="color:var(--red)">Cancella tutti i dati</div>
+      <div class="ds">Esporta prima un backup!</div>
+    </button>
+  </div>
+  <input type="file" id="fileIn" accept=".json" onchange="doImport(event)">
+  <div class="status" id="status"></div>
+</div>
+
+<footer class="footer">
+  <p class="g">MODEL FITNESS +45</p>
+  <p style="margin-top:6px;">Dati salvati localmente · Esporta il backup regolarmente</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+// EXERCISE DATABASE
+// ══════════════════════════════════════════════════════
+const EX = {
+  A1:{name:"Panca Inclinata con Manubri (30–45°)",sess:"Sessione A — Push",
+    sets:"4 × 8–10",rpe:"7–8",rest:"90''",step:2.5,
+    detail:"Focus petto alto. Eccentrica 3\". Gomiti 60°. Scapole depresse e retratte.",
+    muscles:["Petto alto","Deltoide anteriore","Tricipite"],sec:["Dentato anteriore","Stabilizzatori scapolari"],
+    steps:["Regola la panca a 30–45°. Siediti con un manubrio su ogni coscia, poi sdraiti portandoli alle spalle.","Posiziona i manubri all'altezza del petto. Gomiti a circa 60° dal busto — non a 90°, protegge la spalla.","Prima di iniziare: deprimere e retrarre le scapole. Devono restare 'giù e dentro' per tutta la serie.","Scendi lentamente in 3 secondi. I manubri scendono ai lati del petto alto.","Spingi verso l'alto e leggermente verso l'interno. In cima non bloccare completamente il gomito."],
+    cues:["Senti il petto alto allungarsi nella discesa","Immagina di schiacciare un limone con il petto in salita","Scapole sempre basse — non verso le orecchie","Inspira scendendo, espira spingendo"],
+    err:["Gomiti a 90° — stress sulla capsula anteriore della spalla","Scapole che si alzano — perde il lavoro sul petto alto","Rimbalzo in basso — azzera la tensione eccentrica"],
+    yt:"https://www.youtube.com/results?search_query=incline+dumbbell+press+tutorial+jeff+nippard",ytL:"Incline Dumbbell Press",ytC:"Jeff Nippard · analisi biomeccanica completa"},
+  A2:{name:"Landmine Press Unilaterale",sess:"Sessione A — Push",
+    sets:"3 × 10–12",rpe:"7",rest:"75''",step:2.5,
+    detail:"Pressione obliqua, rispetta la cervicale, attiva il dentato. Alternare lato. Split stance.",
+    muscles:["Petto alto","Deltoide anteriore","Dentato anteriore"],sec:["Tricipite","Core","Trapezio medio"],
+    steps:["Bilanciere nel landmine holder. Stai in split stance — un piede avanti opposto al braccio che lavora.","Afferra l'estremità con una mano all'altezza del petto.","Spingi verso l'alto e in avanti seguendo l'arco naturale della barra. Percorso obliquo, non verticale.","Estendi quasi completamente il braccio in cima. Torna lentamente. Alterna il braccio."],
+    cues:["Piede opposto al braccio che lavora è avanti — bilancia la spinta","Non collassare di lato — mantieni alto il fianco lavorante","Senti il dentato anteriore (sotto l'ascella) attivarsi in cima"],
+    err:["Corpo che ruota eccessivamente — perde la stabilità del core","Non controllare l'eccentrica","Carico eccessivo con compensi nel collo"],
+    yt:"https://www.youtube.com/results?search_query=single+arm+landmine+press+tutorial",ytL:"Landmine Press Unilaterale",ytC:"Cerca: 'single arm landmine press tutorial'"},
+  A3:{name:"Cable Fly Low-to-High",sess:"Sessione A — Push",
+    sets:"3 × 12–15",rpe:"7",rest:"—",step:2.5,
+    detail:"[SUPERSERIE con A4] Tensione continua sul petto alto. Arco ampio, contrazione massima in cima.",
+    muscles:["Petto alto clavicolare"],sec:["Deltoide anteriore","Dentato anteriore"],
+    steps:["Cavi posizionati in basso, un'impugnatura per mano. Posizionati al centro tra le macchine.","Inclina leggermente il busto in avanti. Parti con le braccia divaricate in basso — senti lo stretch nel petto.","Porta le braccia verso l'alto e verso l'interno in arco. Le mani si incontrano all'altezza degli occhi.","In cima: pausa e contrazione massima del petto alto. Torna lentamente."],
+    cues:["Gomiti leggermente flessi per tutto il movimento — non bloccarli","Il movimento viene dal petto, non dalle braccia","Mantieni la tensione sul cavo anche in posizione di partenza"],
+    err:["Gomiti che piegano troppo — diventa una pressa, non un fly","Movimento troppo basso — colpisce il petto medio, non l'alto","Busto che oscilla per aiutare"],
+    yt:"https://www.youtube.com/results?search_query=low+to+high+cable+fly+upper+chest",ytL:"Low-to-High Cable Fly",ytC:"Cerca: 'low to high cable fly upper chest'"},
+  A4:{name:"Face Pull con Cavo",sess:"Sessione A+B",
+    sets:"3 × 15",rpe:"6",rest:"60''",step:2.5,
+    detail:"[SUPERSERIE con A3] Gomiti alti. Deltoide posteriore, infraspinato. Anti-dote al push.",
+    muscles:["Deltoide posteriore","Infraspinato","Trapezio medio"],sec:["Romboidi","Rotatori esterni spalla"],
+    steps:["Cavo all'altezza degli occhi, corda doppia. Un passo indietro per creare tensione.","Tira la corda verso il viso separando le estremità verso le orecchie. Gomiti salgono e si aprono.","In cima: mani all'altezza delle orecchie, gomiti alti. Pausa 1\". Torna lentamente."],
+    cues:["Gomiti SEMPRE più alti delle mani — chiave dell'attivazione","Senti la contrazione dietro la spalla, non nel trapezio superiore","Se il collo si contrae: abbassa il carico"],
+    err:["Gomiti sotto le mani — diventa un row","Carico troppo alto — trapezio dominante","Movimento troppo veloce"],
+    yt:"https://www.youtube.com/results?search_query=face+pull+cable+correct+form+jeff+nippard",ytL:"Face Pull — Forma Corretta",ytC:"Jeff Nippard — video specifico molto dettagliato"},
+  A5:{name:"Alzate Laterali — Seduto, Strict",sess:"Sessione A+C",
+    sets:"4 × 12–15",rpe:"7–8",rest:"60''",step:1,
+    detail:"Seduto per eliminare il cheating. Thumb-down. Eccentrica 2\". Il segreto della larghezza delle spalle.",
+    muscles:["Deltoide mediale"],sec:["Deltoide anteriore"],
+    steps:["Siediti su una panca. Schiena dritta. Manubri leggeri — più leggeri di quanto pensi.","Impugnatura leggermente 'thumb-down' (pollice verso il basso) — massimizza il deltoide mediale.","Alza le braccia lateralmente fino alle spalle. Il mignolo deve essere più alto del pollice.","Eccentrica 2–3 secondi. Non lasciare cadere i pesi."],
+    cues:["Seduto = impossibile barare con la schiena","'Versa acqua da un bicchiere' — polso ruota verso il basso","Immagina di spingere il muro con i gomiti, non di sollevare i polsi"],
+    err:["Peso troppo alto — spalle verso le orecchie (trapezio superiore dominante)","Polso che supera il gomito in altezza — lavora il deltoide anteriore","Slancio del busto"],
+    yt:"https://www.youtube.com/results?search_query=seated+lateral+raise+strict+form+tutorial",ytL:"Alzate Laterali Seduto — Strict",ytC:"Cerca: 'seated lateral raise strict form'"},
+  A6:{name:"French Press su Panca Inclinata",sess:"Sessione A — Push",
+    sets:"3 × 12",rpe:"7",rest:"—",step:2.5,
+    detail:"[SUPERSERIE con A7] Capo lungo tricipite. L'inclinazione riduce lo stress sul gomito.",
+    muscles:["Tricipite — capo lungo"],sec:["Tricipite capo laterale e mediale"],
+    steps:["Panca inclinata 30°. Manubrio con entrambe le mani o EZ bar leggero.","Braccia estese sopra il petto. Gomiti in avanti, non verticali.","Piega i gomiti abbassando il peso verso la fronte. Gomiti fermi — non aprirli.","Estendi completamente in cima. Eccentrica 3 secondi."],
+    cues:["L'inclinazione riduce lo stress sul gomito rispetto alla versione flat","I gomiti sono i perni del movimento — devono stare fissi","Senti il capo lungo — la parte spessa posteriore del braccio"],
+    err:["Gomiti che si aprono lateralmente","Carico eccessivo","ROM parziale senza contrazione completa"],
+    yt:"https://www.youtube.com/results?search_query=incline+french+press+triceps+long+head",ytL:"French Press Inclinato",ytC:"Cerca: 'incline french press long head tricep'"},
+  A7:{name:"Pushdown al Cavo — Corda",sess:"Sessione A — Push",
+    sets:"3 × 15",rpe:"6–7",rest:"60''",step:2.5,
+    detail:"[SUPERSERIE con A6] Separa la corda in fondo. Capo laterale e mediale. Contrazione massima.",
+    muscles:["Tricipite capo laterale e mediale"],sec:["Tricipite capo lungo"],
+    steps:["Corda sull'attacco alto. Presa neutra. Busto leggermente inclinato in avanti.","Gomiti vicini al corpo, a 90°. Gomiti fermi per tutto il movimento.","Estendi le braccia verso il basso, separando le estremità della corda verso l'esterno in fondo.","In fondo: contrazione massima, mani ai lati delle cosce. Torna lentamente."],
+    cues:["Separa la corda in fondo — massimizza la contrazione del capo laterale","Gomiti fissi ai fianchi sempre","La risalita è eccentrica — controllala"],
+    err:["Gomiti che si alzano — diventa pressa","Non separare la corda in fondo","Velocità eccessiva"],
+    yt:"https://www.youtube.com/results?search_query=rope+tricep+pushdown+form+tutorial",ytL:"Rope Pushdown — Tricipiti",ytC:"Cerca: 'rope pushdown triceps form'"},
+  A8:{name:"Plank Laterale con Rotazione",sess:"Sessione A — Core",
+    sets:"2 × 10 p/l",rpe:"6",rest:"45''",step:0,
+    detail:"Core anti-rotazionale. Nessuna compressione lombare. Anca alta per tutto il movimento.",
+    muscles:["Obliqui","Quadrato dei lombi"],sec:["Dentato anteriore","Stabilizzatori spalla"],
+    steps:["Plank laterale su avambraccio. Corpo in linea retta, anca alta.","Braccio libero esteso verso il soffitto.","Porta il braccio libero sotto il corpo — come 'infilare la mano sotto il fianco opposto'.","Ruota il più possibile mantenendo l'anca alta. Torna con controllo."],
+    cues:["Anca non deve scendere durante la rotazione","Movimento lento — non lanciare il braccio","Senti la contrazione laterale dell'addome"],
+    err:["Anca che scende al suolo — perde l'attivazione dell'obliquo","Movimento troppo veloce","Collo in tensione"],
+    yt:"https://www.youtube.com/results?search_query=side+plank+thread+needle+rotation",ytL:"Side Plank + Rotazione",ytC:"Cerca: 'side plank thread the needle'"},
+  B1:{name:"Chest Supported Row — Manubri 45°",sess:"Sessione B — Pull",
+    sets:"4 × 10–12",rpe:"7–8",rest:"90''",step:2.5,
+    detail:"Petto appoggiato = zero carico lombare. Eccentrica 3\". Scapole depresse prima del pull.",
+    muscles:["Dorsale","Romboidi","Trapezio medio"],sec:["Bicipite","Deltoide posteriore"],
+    steps:["Panca a 45°. Sdraiati prono, petto appoggiato. Manubri pendono verso il basso.","Prima di tirare: deprimere le scapole ('nelle tasche posteriori dei pantaloni').","Tira i manubri verso l'esterno e in alto. Gomiti si aprono a 45–60° dal busto.","In cima: scapole retratte e depresse. Pausa 1\". Scendi in 3 secondi."],
+    cues:["Il petto appoggiato non permette di imbrogliare — solo forza muscolare","Inizia 'abbassando' le scapole prima di piegare il gomito","Il gomito guida il movimento, non il polso"],
+    err:["Testa che si alza — stress cervicale diretto","Non deprimere le scapole — trapezio superiore domina","Tirare solo con i bicipiti"],
+    yt:"https://www.youtube.com/results?search_query=chest+supported+dumbbell+row+incline+bench",ytL:"Chest Supported Row",ytC:"Jeff Nippard · chest supported dumbbell row"},
+  B2:{name:"Lat Pulldown — Grip Neutro",sess:"Sessione B — Pull",
+    sets:"4 × 10–12",rpe:"7–8",rest:"75''",step:5,
+    detail:"Grip neutro = meno trapezio superiore. VIETATO portare la barra dietro la nuca.",
+    muscles:["Dorsale — larghezza"],sec:["Bicipite","Trapezio medio","Romboidi"],
+    steps:["Attacco a triangolo o maniglie parallele. Cosce bloccate, busto inclinato 15°.","Prima: deprimere le scapole.","Tira verso il mento — MAI dietro la nuca. Gomiti guidano verso il basso e indietro.","In basso: scapole retratte, petto aperto. Eccentrica controllata."],
+    cues:["Inizia ogni rep abbassando le scapole prima di piegare il gomito","Il grip neutro riduce il carico sul trapezio superiore","MAI barra dietro la nuca — compressione cervicale diretta"],
+    err:["Barra dietro la nuca — VIETATO","Corpo che oscilla — inerzia invece di forza","Tirare con le braccia invece che con la schiena"],
+    yt:"https://www.youtube.com/results?search_query=neutral+grip+lat+pulldown+form+tutorial",ytL:"Lat Pulldown Grip Neutro",ytC:"Jeff Nippard · neutral grip lat pulldown"},
+  B3:{name:"Seated Cable Row — Grip Largo",sess:"Sessione B — Pull",
+    sets:"3 × 12–15",rpe:"7",rest:"—",step:5,
+    detail:"[SUPERSERIE con B4] Grip largo → romboidi e trapezio medio. Busto verticale, no oscillazione.",
+    muscles:["Romboidi","Trapezio medio","Dorsale mediale"],sec:["Bicipite","Deltoide posteriore"],
+    steps:["Barra larga in presa pronata. Busto quasi verticale (80°), leggera curva lombare naturale.","Braccia quasi distese in partenza — senti lo stretch nella schiena alta.","Tira verso l'addome basso. Gomiti si aprono verso l'esterno e vanno dietro il busto.","In fondo: scapole retratte, gomiti dietro il corpo. Pausa 1\". Scendi lentamente."],
+    cues:["Grip largo sposta il focus verso romboidi e trapezio medio — schiena 3D","Busto fisso — il movimento è solo di braccia e scapole","Non tirare con i bicipiti — inizia deprimendo le scapole"],
+    err:["Busto che oscilla — inerzia invece di forza muscolare","ROM incompleto","Collo in avanti"],
+    yt:"https://www.youtube.com/results?search_query=seated+cable+row+wide+grip+pronated+form",ytL:"Seated Cable Row Grip Largo",ytC:"Cerca: 'seated cable row wide grip pronated'"},
+  B4:{name:"Straight Arm Pulldown al Cavo",sess:"Sessione B — Pull",
+    sets:"3 × 12",rpe:"6–7",rest:"75''",step:2.5,
+    detail:"[SUPERSERIE con B3] Isolamento puro del dorsale. Braccia quasi tese. Movimento a ventaglio.",
+    muscles:["Dorsale — isolamento puro"],sec:["Dentato anteriore","Tricipite (stab.)"],
+    steps:["Cavo alto, barra dritta. Un passo indietro, leggera flessione ginocchia.","Braccia quasi distese. Inizia con le braccia in alto.","Porta le braccia verso le cosce descrivendo un ampio arco. Movimento dalla spalla, non dal gomito.","In basso: forte contrazione dorsale. Torna lentamente sentendo lo stretch."],
+    cues:["Braccia quasi tese per tutto il movimento — il gomito NON si piega","Il movimento parte dall'ascella — comprimile verso il fianco","Ottimo per sentire il dorsale: usalo anche come drill di mind-muscle connection"],
+    err:["Gomiti che piegano troppo — diventa un pulldown normale","Velocità eccessiva senza eccentrica","Busto che oscilla"],
+    yt:"https://www.youtube.com/results?search_query=straight+arm+pulldown+lat+isolation",ytL:"Straight Arm Pulldown",ytC:"Cerca: 'straight arm pulldown lat isolation'"},
+  B5:{name:"Rear Delt Fly — Panca, Testa Appoggiata",sess:"Sessione B — Pull",
+    sets:"4 × 15",rpe:"7",rest:"60''",step:1,
+    detail:"La TESTA APPOGGIATA alla panca elimina completamente la tensione cervicale. Peso leggero.",
+    muscles:["Deltoide posteriore"],sec:["Trapezio medio","Romboidi","Infraspinato"],
+    steps:["Panca a 30°. Sdraiati prono. Appoggia la FRONTE al bordo superiore della panca.","Manubri leggerissimi. Polso 'thumb-down' (pollice verso il basso).","Apri le braccia verso l'esterno e verso l'alto in ampio arco — come 'ali'.","In cima: braccia parallele al suolo. Pausa 1\". Scendi sentendo lo stretch."],
+    cues:["La testa appoggiata è il segreto — elimina la tensione cervicale","Peso MOLTO leggero — il deltoide posteriore è un muscolo piccolo","Mignolo più alto del pollice in cima (thumb-down)","Senti la contrazione DIETRO la spalla, non sopra"],
+    err:["Testa alzata dal supporto — stress cervicale immediato","Peso troppo alto — trapezio dominante","Gomiti che si piegano troppo — diventa un row"],
+    yt:"https://www.youtube.com/results?search_query=prone+rear+delt+fly+incline+bench+dumbbell",ytL:"Rear Delt Fly su Panca",ytC:"Cerca: 'prone incline rear delt fly dumbbell'"},
+  B6:{name:"Curl Manubri Alternati — Eccentrica 3\"",sess:"Sessione B — Pull",
+    sets:"3 × 10–12",rpe:"7",rest:"60''",step:2,
+    detail:"Supinazione completa in cima. Eccentrica 3\". Gomito fisso al fianco. Peak bicipite.",
+    muscles:["Bicipite brachiale"],sec:["Brachiale anteriore","Brachioradiale"],
+    steps:["In piedi o seduto. Manubri ai fianchi, presa neutra all'inizio.","Solleva ruotando il polso — la supinazione inizia a metà e si completa in cima.","Porta il manubrio verso la spalla. Gomito non si stacca dal fianco.","In cima: supinazione completa. Pausa 1\". Scendi in 3 secondi. Alterna."],
+    cues:["La supinazione completa in cima costruisce il picco del bicipite","3 secondi giù — conta ad alta voce se necessario","Gomito fisso al fianco — se si sposta stai imbrogliando"],
+    err:["Gomito che avanza durante il sollevamento","Eccentrica veloce — si perde il 50% del segnale","Polso che non supina in cima","Oscillazione del busto"],
+    yt:"https://www.youtube.com/results?search_query=dumbbell+curl+supination+eccentric+form",ytL:"Curl con Supinazione + Eccentrica",ytC:"Jeff Nippard · curl con enfasi sulla supinazione"},
+  B7:{name:"Dead Bug con Braccio/Gamba Opposti",sess:"Sessione B — Core",
+    sets:"3 × 8 p/l",rpe:"5",rest:"—",step:0,
+    detail:"[SUPERSERIE con B8] Core profondo. Lombare SEMPRE a terra. Respirazione corretta. Ottimo per pavimento pelvico.",
+    muscles:["Trasverso dell'addome","Retto addome"],sec:["Obliqui","Multifido lombare"],
+    steps:["Sdraiati a terra. Ginocchia a 90° in aria, braccia estese verso il soffitto.","Premi la zona lombare a terra — deve restare a contatto per tutta la serie.","Abbassa braccio destro (dietro la testa) + gamba sinistra (estesa), simultaneamente.","Fermati prima che la schiena si stacchi dal suolo. Torna con controllo. Ripeti lato opposto."],
+    cues:["La schiena non si stacca — se succede, riduci il ROM","Movimento LENTO — non è aerobico, è controllo neuromuscolare","Espira nella fase di abbassamento — riduce la pressione addominale","Ottimo per il pavimento pelvico: la respirazione corretta è terapeutica"],
+    err:["Schiena lombare che si inarca — lavori gli hip flexor, non il core","Velocità eccessiva","Apnea durante il movimento"],
+    yt:"https://www.youtube.com/results?search_query=dead+bug+exercise+core+tutorial+lower+back",ytL:"Dead Bug — Core Profondo",ytC:"Cerca: 'dead bug exercise core tutorial'"},
+  B8:{name:"Chin Tuck con Resistenza Elastica",sess:"Sessione B — Cervicale",
+    sets:"3 × 10",rpe:"4",rest:"45''",step:0,
+    detail:"[SUPERSERIE con B7] Retrazione cervicale orizzontale. Anti-forward head posture. Decompressione.",
+    muscles:["Flessori cervicali profondi"],sec:["Stabilizzatori cervicali"],
+    steps:["In piedi o seduto. Testa in posizione neutra.","Esegui una retrazione cervicale: porta il mento indietro — come un 'doppio mento'. NON verso il basso.","Movimento solo orizzontale all'indietro. Senti lo stretch alla base del cranio.","Tieni 2–3 secondi, poi ritorna neutro. 10 ripetizioni lente."],
+    cues:["NON abbassare il mento — è una retrazione orizzontale","Immagina di 'accorciare' il collo spingendo la testa indietro","Lo stretch deve sentirsi alla base del cranio, non davanti","Eseguibile ogni mattina: 3×10 riduce le tensioni croniche"],
+    err:["Abbassare il mento verso il petto — biomeccanica completamente diversa","Movimento troppo ampio o forzato","Tensione nel trapezio superiore"],
+    yt:"https://www.youtube.com/results?search_query=chin+tuck+cervical+retraction+exercise+posture",ytL:"Chin Tuck — Retrazione Cervicale",ytC:"Cerca: 'chin tuck neck posture exercise'"},
+  C1:{name:"Bulgarian Split Squat con Manubri",sess:"Sessione C — Lower",
+    sets:"3 × 10–12",rpe:"6–7",rest:"90''",step:2.5,
+    detail:"Piede posteriore su panca bassa. Busto inclinato per gluteo. ESPIRA in salita (pavimento pelvico).",
+    muscles:["Quadricipite","Gluteo massimo"],sec:["Bicipite femorale","Stabilizzatori anca"],
+    steps:["Piede posteriore su panca bassa (30–40 cm). Collo del piede appoggiato.","Piede anteriore a 60–80 cm dalla panca. Manubri ai fianchi.","Scendi controllando: ginocchio posteriore verso il suolo. Busto leggermente inclinato (attiva il gluteo).","Spingi con il tallone anteriore per risalire. ESPIRA in salita — riduce la pressione sul pavimento pelvico."],
+    cues:["Più inclini il busto, più lavora il gluteo vs quadricipite","Tallone anteriore sempre a terra","Discesa in 3 secondi — massimizza il segnale muscolare","Ginocchio che collassa verso l'interno: riduci il carico"],
+    err:["Piede anteriore troppo vicino — tibia in avanti, stress rotuleo","Rimbalzo in basso — annulla la tensione eccentrica","Apnea durante la serie — pressione sul pavimento pelvico"],
+    yt:"https://www.youtube.com/results?search_query=bulgarian+split+squat+tutorial+jeff+nippard",ytL:"Bulgarian Split Squat",ytC:"Jeff Nippard — uno dei migliori video disponibili"},
+  C2:{name:"Romanian Deadlift con Manubri",sess:"Sessione C — Lower",
+    sets:"3 × 10–12",rpe:"6–7",rest:"90''",step:2.5,
+    detail:"Hinge all'anca, non alla schiena. Manubri vicini alle gambe. Senti lo stretch nei femorali.",
+    muscles:["Bicipite femorale","Gluteo massimo"],sec:["Erettori spinali","Gluteo medio"],
+    steps:["In piedi, manubri davanti alle cosce. Piedi alla larghezza dei fianchi.","Il movimento parte dall'anca — spingi il sedere INDIETRO come per toccare il muro dietro.","Mantieni la schiena assolutamente piatta. Manubri scendono vicino alle gambe.","Scendi fino a sentire forte stretch nei femorali. Risali spingendo il bacino in avanti. Squeeze glutei in cima."],
+    cues:["Schiena piatta sempre — non inarcata né curva","Manubri vicinissimi alle gambe — se si allontanano: stress lombare","Senti lo stretch nei femorali in fondo","Squeeze glutei in cima per 1 secondo"],
+    err:["Schiena che si arrotonda — rischio infortuni lombari","Manubri che si allontanano dal corpo","ROM eccessivo oltre la propria mobilità","Ginocchia che si piegano troppo — diventa squat"],
+    yt:"https://www.youtube.com/results?search_query=romanian+deadlift+dumbbell+form+tutorial",ytL:"Romanian Deadlift con Manubri",ytC:"Cerca: 'dumbbell RDL romanian deadlift'"},
+  C3:{name:"Leg Curl Sdraiato — Eccentrica Lenta",sess:"Sessione C — Lower",
+    sets:"3 × 12–15",rpe:"6–7",rest:"—",step:5,
+    detail:"[SUPERSERIE con C4] Nessun carico assiale. Rispetta il pavimento pelvico. Eccentrica 3–4\".",
+    muscles:["Bicipite femorale","Semitendinoso"],sec:["Gastrocnemio"],
+    steps:["Sdraiati prono sulla macchina. Il cuscino appena sopra le caviglie.","I fianchi restano appoggiati al supporto. Contrai il core.","Fletti le ginocchia portando il tallone verso il gluteo. In cima: contrazione massima.","ECCENTRICA: scendi in 3–4 secondi. Non lasciare cadere i pesi."],
+    cues:["Anca ferma sul supporto — se si solleva stai imbrogliando","La posizione prona rispetta il pavimento pelvico (meglio del seated)","Conta 3 secondi in discesa — ad alta voce se necessario"],
+    err:["Anca che si alza dal supporto","Eccentrica veloce — si perde il segnale ipertrofico principale","Carico eccessivo con tecnica scorretta"],
+    yt:"https://www.youtube.com/results?search_query=lying+leg+curl+machine+form+tutorial",ytL:"Leg Curl Sdraiato",ytC:"Cerca: 'lying leg curl machine proper form'"},
+  C4:{name:"Leg Extension — Range Parziale",sess:"Sessione C — Lower",
+    sets:"3 × 15",rpe:"6",rest:"60''",step:5,
+    detail:"[SUPERSERIE con C3] Range 30°–70°. SOLO se assenza dolore rotuleo. Peso moderato.",
+    muscles:["Quadricipite"],sec:["Retto femorale"],
+    steps:["Siediti. Schiena appoggiata. Cuscino SOPRA le caviglie. Ginocchio allineato al perno.","Range PARZIALE: parti da 30° di flessione, estendi fino a 70–80°. NON massima estensione.","Questo range riduce lo stress sul tendine rotuleo preservando il beneficio muscolare.","Contrazione per 1 secondo. Eccentrica 2–3 secondi."],
+    cues:["Se senti dolore sotto la rotula: FERMA l'esercizio immediatamente","Il range parziale è la scelta intelligente over 45, non un compromesso","Concentrati sulla qualità della contrazione nel range medio"],
+    err:["Range completo con dolore rotuleo — rischioso per il tendine","Carico troppo alto","Schiena che si stacca dallo schienale"],
+    yt:"https://www.youtube.com/results?search_query=leg+extension+partial+range+safe+knee",ytL:"Leg Extension — Range Parziale",ytC:"Cerca: 'leg extension partial range safe knee'"},
+  C5:{name:"Hip Thrust con Manubrio",sess:"Sessione C — Lower",
+    sets:"3 × 15",rpe:"7",rest:"75''",step:5,
+    detail:"Spalle su panca. Squeeze glutei in cima. Non iperestendere la lombare. ESPIRA in salita.",
+    muscles:["Gluteo massimo"],sec:["Bicipite femorale","Quadricipite"],
+    steps:["Spalle (zona scapole) sul bordo di una panca. Piedi alla larghezza delle anche.","Manubrio pesante sul bacino, con cuscino protettivo. Parti con il sedere quasi a terra.","Spingi il bacino verso l'alto contraendo i glutei. In cima: bacino parallelo al suolo. Squeeze 1–2\".","La schiena non iperestende — mento verso il petto. ESPIRA in salita."],
+    cues:["Tibie verticali o leggermente inclinate in avanti in cima","Non iperestendere la lombare — è il bacino che si muove","Se senti più i femorali: piedi troppo vicini","Ispira scendendo, ESPIRA spingendo — fondamentale per il pavimento pelvico"],
+    err:["Piedi troppo lontani — femorali invece che glutei","Piedi troppo vicini — stress sul ginocchio","Testa che cade all'indietro — rischio cervicale"],
+    yt:"https://www.youtube.com/results?search_query=hip+thrust+dumbbell+glutes+bret+contreras",ytL:"Hip Thrust — Bret Contreras",ytC:"Bret Contreras è il massimo esperto mondiale"},
+  C6:{name:"Alzate Laterali Seduto — Volume Spalle",sess:"Sessione C — Spalle",
+    sets:"3 × 12–15",rpe:"7",rest:"60''",step:1,
+    detail:"Volume aggiuntivo sul deltoide mediale. Stessa tecnica stretta della Sessione A.",
+    muscles:["Deltoide mediale"],sec:["Deltoide anteriore"],
+    steps:["Stessa esecuzione della Sessione A. Thumb-down, eccentrica 2 secondi.","Peso uguale o inferiore a quello della Sessione A — l'obiettivo è il volume.","Mantieni la stessa qualità tecnica anche a gambe stanche — è un buon test."],
+    cues:["Mantieni la qualità tecnica anche a fine sessione","Il volume su questo muscolo è ciò che crea la larghezza visiva delle spalle"],
+    err:["Aumentare il peso credendosi 'scarichi'","Velocità eccessiva per stanchezza"],
+    yt:"https://www.youtube.com/results?search_query=seated+lateral+raise+strict+dumbbell",ytL:"Alzate Laterali Seduto",ytC:"Cerca: 'seated lateral raise strict form'"},
+  C7:{name:"Cable Crunch In Ginocchio",sess:"Sessione C — Core",
+    sets:"3 × 15",rpe:"6–7",rest:"—",step:2.5,
+    detail:"[SUPERSERIE con C8] Addome senza compressione lombare. Cervicale NEUTRA — NON flettere il collo.",
+    muscles:["Retto dell'addome"],sec:["Obliqui"],
+    steps:["Corda al cavo alto. Inginocchiati di fronte alla macchina, talloni sotto il sedere.","Mani vicino alla fronte — non si muovono durante l'esercizio.","Fletti il busto verso il basso e avanti portando i gomiti verso le ginocchia.","In basso: forte contrazione addome. Pausa 1\". Risali lentamente."],
+    cues:["Le mani sono ferme — è il busto che flette, non le braccia","NON flettere il collo — cervicale neutra per tutto il movimento","Immagina di arrotolare una stuoia vertebra per vertebra"],
+    err:["Flessione del collo invece della colonna — stress cervicale","Mani che si spostano verso il basso — perde il lavoro addome","ROM troppo corto"],
+    yt:"https://www.youtube.com/results?search_query=kneeling+cable+crunch+abs+form+tutorial",ytL:"Cable Crunch In Ginocchio",ytC:"Cerca: 'kneeling cable crunch abs tutorial'"},
+  C8:{name:"Pallof Press — Anti-Rotazionale",sess:"Sessione C — Core",
+    sets:"3 × 10 p/l",rpe:"6",rest:"45''",step:2.5,
+    detail:"[SUPERSERIE con C7] L'obiettivo è NON muoversi. Zero compressione. Core funzionale.",
+    muscles:["Obliqui anti-rotazione","Trasverso addome"],sec:["Gluteo medio","Stabilizzatori spalla"],
+    steps:["Cavo all'altezza del petto. Stai di fianco alla macchina (in piedi o in ginocchio).","Afferra l'attacco con entrambe le mani al petto. Core contratto, glutei attivati.","Estendi le braccia in avanti — la resistenza laterale cerca di farti ruotare. RESISTERE.","Mantieni 2–3 secondi. Corpo assolutamente fermo e frontale. Riporta le mani al petto."],
+    cues:["L'obiettivo è NON muoversi — è resistenza alla rotazione","Respira normalmente durante il hold","Senti gli obliqui lavorare 'di lato' contro il cavo","Più ti allontani dalla macchina = più resistenza"],
+    err:["Corpo che ruota verso la macchina — peso troppo alto","Trattenere il fiato — aumenta pressione inutilmente","Braccia che flettono durante il hold"],
+    yt:"https://www.youtube.com/results?search_query=pallof+press+anti+rotation+core+tutorial",ytL:"Pallof Press — Anti-Rotazionale",ytC:"Cerca: 'pallof press anti rotation core'"}
+};
+
+// ══════════════════════════════════════════════════════
+// PLAN — order + superserie
+// ══════════════════════════════════════════════════════
+const PLAN = {
+  A:['A1','A2',{ss:"⬇ Superserie A3 + A4 — recupero 60\" al termine"},
+     'A3','A4','A5',{ss:"⬇ Superserie A6 + A7 — recupero 60\" al termine"},'A6','A7','A8'],
+  B:['B1','B2',{ss:"⬇ Superserie B3 + B4 — recupero 75\" al termine"},
+     'B3','B4','B5','B6',{ss:"⬇ Superserie B7 + B8 — recupero 45\" al termine"},'B7','B8'],
+  C:['C1','C2',{ss:"⬇ Superserie C3 + C4 — recupero 60\" al termine"},
+     'C3','C4','C5','C6',{ss:"⬇ Superserie C7 + C8 — recupero 45\" al termine"},'C7','C8']
+};
+const ACCENTCOLOR = {A:'var(--gold)',B:'var(--blue)',C:'var(--green)'};
+
+// ══════════════════════════════════════════════════════
+// LOCALSTORAGE
+// ══════════════════════════════════════════════════════
+const LSKEY = 'mf45v3';
+let DB = {};
+function loadDB(){ try{DB=JSON.parse(localStorage.getItem(LSKEY))||{};}catch(e){DB={};} }
+function saveDB(){ localStorage.setItem(LSKEY,JSON.stringify(DB)); updateStats(); }
+function g(k){ return DB[k]??''; }
+function s(k,v){ DB[k]=v; saveDB(); }
+
+// ══════════════════════════════════════════════════════
+// RENDER CARDS
+// ══════════════════════════════════════════════════════
+function renderSession(sess){
+  const plan = PLAN[sess];
+  const container = document.getElementById('cards'+sess);
+  let html = '';
+  plan.forEach(item=>{
+    if(typeof item === 'object'){
+      html+=`<div class="ss-divider">
+        <div class="ss-divider-line"></div>
+        <div class="ss-divider-label">${item.ss}</div>
+        <div class="ss-divider-line"></div>
+      </div>`;
+      return;
+    }
+    const id = item;
+    const ex = EX[id];
+    const isDone = g(id+'_done') === '1';
+    const wVal = g(id+'_w') || '0';
+    const rVal = g(id+'_r');
+    const nVal = g(id+'_n');
+    const hasStep = ex.step > 0;
+    html+=`<div class="ex-card${isDone?' done':''}" id="card_${id}" style="--accent-color:${ACCENTCOLOR[sess]}">
+      <div class="card-head">
+        <div>
+          <div class="card-num">${id}</div>
+          <div class="card-name" onclick="showEx('${id}')">${ex.name}</div>
+        </div>
+        <button class="done-btn" onclick="toggleDone('${id}')" title="Segna come completato">
+          ${isDone ? '✓' : '○'}
+        </button>
+      </div>
+      <div class="card-meta">
+        <span class="meta-pill mp-gold">${ex.sets}</span>
+        <span class="meta-pill mp-gold">RPE ${ex.rpe}</span>
+        <span class="meta-pill mp-grey">Rec. ${ex.rest}</span>
+      </div>
+      <div class="card-detail">${ex.detail}</div>
+      <div class="card-log">
+        ${hasStep ? `
+        <label class="log-label">WEIGHT</label>
+        <div class="weight-stepper">
+          <button class="step-btn minus" onclick="adjustWeight('${id}',-${ex.step})">−</button>
+          <div class="step-display" id="disp_${id}" onclick="editWeight('${id}')">
+            <div class="step-value" id="val_${id}">${parseFloat(wVal)||0}</div>
+            <div class="step-unit">kg</div>
+            <input class="step-edit" id="edit_${id}" type="number" step="${ex.step}"
+              onblur="commitEdit('${id}')" onkeydown="editKey(event,'${id}')">
+          </div>
+          <button class="step-btn plus" onclick="adjustWeight('${id}',${ex.step})">+</button>
+        </div>` : ''}
+        <div class="log-row2" style="margin-top:${hasStep?'12px':'0'}">
+          <div class="log-field">
+            <label class="log-label">REPS</label>
+            <input class="log-inp" type="number" inputmode="numeric" placeholder="N. reps"
+              value="${rVal}" oninput="autosave(this,'${id}_r')">
+          </div>
+          <div class="log-field">
+            <label class="log-label">NOTE</label>
+            <input class="log-inp note" type="text" placeholder="note..."
+              value="${nVal}" oninput="autosave(this,'${id}_n')">
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════
+// WEIGHT STEPPER
+// ══════════════════════════════════════════════════════
+function adjustWeight(id, delta){
+  const ex = EX[id];
+  let cur = parseFloat(g(id+'_w'))||0;
+  cur = Math.max(0, Math.round((cur+delta)*10)/10);
+  s(id+'_w', cur);
+  const el = document.getElementById('val_'+id);
+  if(el){ el.textContent = cur; el.parentElement.classList.add('editing'); el.parentElement.classList.remove('editing'); }
+  document.getElementById('val_'+id).textContent = cur;
+  flashStepper(id);
+}
+function flashStepper(id){
+  const el = document.getElementById('val_'+id);
+  if(!el) return;
+  el.style.color='var(--green-l)';
+  setTimeout(()=>el.style.color='',400);
+}
+function editWeight(id){
+  const disp = document.getElementById('disp_'+id);
+  const editEl = document.getElementById('edit_'+id);
+  disp.classList.add('editing');
+  editEl.value = g(id+'_w')||0;
+  editEl.style.display='block';
+  editEl.focus(); editEl.select();
+}
+function commitEdit(id){
+  const editEl = document.getElementById('edit_'+id);
+  const disp = document.getElementById('disp_'+id);
+  const v = Math.max(0, parseFloat(editEl.value)||0);
+  s(id+'_w', v);
+  document.getElementById('val_'+id).textContent = v;
+  editEl.style.display='none';
+  disp.classList.remove('editing');
+}
+function editKey(e,id){ if(e.key==='Enter'||e.key==='Escape') commitEdit(id); }
+
+// ══════════════════════════════════════════════════════
+// DONE TOGGLE
+// ══════════════════════════════════════════════════════
+function toggleDone(id){
+  const isDone = g(id+'_done') === '1';
+  s(id+'_done', isDone ? '0' : '1');
+  const card = document.getElementById('card_'+id);
+  const btn = card.querySelector('.done-btn');
+  if(!isDone){
+    card.classList.add('done');
+    btn.textContent = '✓';
+  } else {
+    card.classList.remove('done');
+    btn.textContent = '○';
+  }
+  updateProgress();
+  updateBadges();
+}
+
+// ══════════════════════════════════════════════════════
+// AUTOSAVE INPUT
+// ══════════════════════════════════════════════════════
+function autosave(el, key){
+  s(key, el.value);
+  el.classList.add('flash-save');
+  setTimeout(()=>el.classList.remove('flash-save'),350);
+}
+
+// ══════════════════════════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════════════════════════
+function getExIds(sess){ return PLAN[sess].filter(x=>typeof x==='string'); }
+
+function updateProgress(){
+  ['A','B','C'].forEach(sess=>{
+    const ids = getExIds(sess);
+    const done = ids.filter(id=>g(id+'_done')==='1').length;
+    const pct = ids.length ? Math.round(done/ids.length*100) : 0;
+    const bar = document.getElementById('bar'+sess);
+    const pctEl = document.getElementById('pct'+sess);
+    if(bar){ bar.style.width=pct+'%'; }
+    if(pctEl){ pctEl.textContent=pct+'%'; }
+  });
+}
+
+function updateBadges(){
+  ['A','B','C'].forEach(sess=>{
+    const ids = getExIds(sess);
+    const done = ids.filter(id=>g(id+'_done')==='1').length;
+    const badge = document.getElementById('badge'+sess);
+    if(badge){ badge.textContent=done+'/'+ids.length; }
+  });
+}
+
+// ══════════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════════
+function updateStats(){
+  const entries = Object.entries(DB).filter(([k,v])=>v!==''&&v!=='0'&&!k.endsWith('_done')).length;
+  const done = Object.entries(DB).filter(([k,v])=>k.endsWith('_done')&&v==='1').length;
+  const now = new Date();
+  const d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+  d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+  const wk=Math.ceil((((d-new Date(Date.UTC(d.getUTCFullYear(),0,1)))/864e5)+1)/7);
+  const setEl=(id,val)=>{ const e=document.getElementById(id); if(e) e.textContent=val; };
+  setEl('stTotal', entries);
+  setEl('stDone',  done);
+  setEl('stWeek',  'W'+wk);
+}
+
+// ══════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('panel'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ══════════════════════════════════════════════════════
+// DARK / LIGHT MODE
+// ══════════════════════════════════════════════════════
+function toggleTheme(){
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme')==='dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('mf45_theme', next);
+  document.getElementById('themeIcon').textContent = next==='dark' ? '☀️' : '🌙';
+  document.getElementById('themeTxt').textContent = next==='dark' ? 'Light Mode' : 'Dark Mode';
+}
+function initTheme(){
+  const saved = localStorage.getItem('mf45_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',saved);
+  document.getElementById('themeIcon').textContent = saved==='dark' ? '☀️' : '🌙';
+  document.getElementById('themeTxt').textContent = saved==='dark' ? 'Light Mode' : 'Dark Mode';
+}
+
+// ══════════════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════════════
+function showEx(id){
+  const ex = EX[id]; if(!ex) return;
+  document.getElementById('mSess').textContent = ex.sess;
+  document.getElementById('mName').textContent = ex.name;
+  document.getElementById('mBody').innerHTML = `
+    <div class="m-sec"><div class="m-lbl">Muscoli coinvolti</div>
+      <div class="m-tags">
+        ${ex.muscles.map(m=>`<span class="m-tag mt-p">${m}</span>`).join('')}
+        ${ex.sec.map(m=>`<span class="m-tag mt-s">${m}</span>`).join('')}
+      </div></div>
+    <div class="m-sec"><div class="m-lbl">Come eseguirlo — step by step</div>
+      <ul class="m-steps">
+        ${ex.steps.map((s,i)=>`<li><span class="snum">${i+1}</span><span>${s}</span></li>`).join('')}
+      </ul></div>
+    <div class="m-sec"><div class="m-lbl">Cue tecnici — cosa sentire</div>
+      <div class="m-cues">${ex.cues.map(c=>`<p>${c}</p>`).join('')}</div></div>
+    <div class="m-sec"><div class="m-lbl">Errori da evitare</div>
+      <ul class="m-errs">${ex.err.map(e=>`<li>${e}</li>`).join('')}</ul></div>
+    <div class="m-sec"><div class="m-lbl">Video YouTube</div>
+      <a href="${ex.yt}" target="_blank" rel="noopener" class="yt-link">
+        <div class="yt-ic">▶</div>
+        <div><div class="yt-lbl">${ex.ytL}</div><div class="yt-ch">${ex.ytC}</div></div>
+        <span style="color:var(--txt-3);margin-left:auto">↗</span>
+      </a></div>`;
+  document.getElementById('ov').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeM(){ document.getElementById('ov').classList.remove('on'); document.body.style.overflow=''; }
+function bgC(e){ if(e.target===document.getElementById('ov')) closeM(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
+
+// ══════════════════════════════════════════════════════
+// EXPORT / IMPORT / CLEAR
+// ══════════════════════════════════════════════════════
+function doExport(){
+  const blob=new Blob([JSON.stringify({v:'mf45_v3',date:new Date().toISOString(),data:DB},null,2)],{type:'application/json'});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:'fitness_backup_'+new Date().toISOString().slice(0,10)+'.json'});
+  a.click(); URL.revokeObjectURL(a.href); showSt('✓ Backup esportato con successo!','ok');
+}
+function doImport(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const p=JSON.parse(ev.target.result);
+      const d=p.data||p; if(typeof d!=='object') throw 0;
+      if(!confirm('Importare il backup? I dati attuali verranno sovrascritti.')) return;
+      localStorage.setItem(LSKEY,JSON.stringify(d));
+      showSt('✓ Importato! Ricarico...','ok');
+      setTimeout(()=>location.reload(),900);
+    }catch(err){ showSt('✗ File non valido o corrotto.','err'); }
+  };
+  r.readAsText(f); e.target.value='';
+}
+function doClear(){
+  if(!confirm('Cancellare TUTTI i dati?\n\nConsiglio: esporta prima un backup!')) return;
+  localStorage.removeItem(LSKEY);
+  showSt('Dati cancellati. Ricarico...','ok');
+  setTimeout(()=>location.reload(),700);
+}
+function showSt(msg,t){
+  const el=document.getElementById('status');
+  el.textContent=msg; el.className='status '+t; el.style.display='block';
+  setTimeout(()=>el.style.display='none',4000);
+}
+
+// ══════════════════════════════════════════════════════
+// WARMUP DATABASE
+// ══════════════════════════════════════════════════════
+const WX = {
+  WA1:{name:"Band Pull-Apart",dose:"2×15 — retrazione scapolare",sess:"Riscaldamento A",
+    muscles:["Trapezio medio","Romboidi","Deltoide posteriore"],sec:["Rotatori esterni spalla"],
+    steps:["Tieni una banda elastica leggera davanti a te, braccia quasi distese, presa larga (più larga delle spalle).","Tira le estremità della banda verso l'esterno e indietro, aprendo il petto. Le braccia finiscono ai lati del corpo.","Senti la contrazione tra le scapole. Pausa 1 secondo. Torna lentamente alla posizione iniziale.","Il movimento è orizzontale — non alzare i gomiti verso l'alto."],
+    cues:["Muovi lentamente — non è un esercizio di forza, è di attivazione","Senti il dietro delle spalle e tra le scapole stringersi","Respira regolarmente, non trattenere il fiato"],
+    err:["Alzare i gomiti sopra le spalle — cambia il pattern muscolare","Banda troppo rigida che limita il ROM completo","Eseguire troppo velocemente — perde l'attivazione"],
+    yt:"https://www.youtube.com/results?search_query=band+pull+apart+exercise+tutorial",
+    ytL:"Band Pull-Apart Tutorial",ytC:"Cerca: 'band pull apart scapular activation'"},
+  WA2:{name:"Y-T-W Prono su Panca",dose:"1×10 per lettera — senza peso",sess:"Riscaldamento A",
+    muscles:["Trapezio medio e inferiore","Romboidi","Deltoide posteriore"],sec:["Infraspinato","Dentato anteriore"],
+    steps:["Sdraiati prono su una panca inclinata 30–45°. Braccia che pendono verso il basso.","Y: alza le braccia verso l'alto-diagonale (a 45° sopra la testa) formando una Y. Pausa 2\".","T: alza le braccia lateralmente formando una T. Pausa 2\".","W: piega i gomiti a 90° e portali verso l'alto, come se stessi facendo un 'goalpost'. Pausa 2\". Ripeti la sequenza."],
+    cues:["Peso zero o leggerissimo (0.5–1 kg) — il deltoid posteriore è piccolo","Deprimi le scapole prima di alzare le braccia","Ogni lettera è un movimento distinto — non accorciare le pause"],
+    err:["Peso troppo alto — si perde la posizione e il trapezio superiore compensa","Testa che si alza dalla panca — stress cervicale","Muoversi troppo in fretta tra le lettere"],
+    yt:"https://www.youtube.com/results?search_query=YTW+exercise+prone+scapular+activation",
+    ytL:"Y-T-W Scapular Exercise",ytC:"Cerca: 'YTW exercise prone incline bench scapular'"},
+  WA3:{name:"Wall Angel",dose:"2×10 — solo ROM confortabile",sess:"Riscaldamento A",
+    muscles:["Trapezio medio e inferiore","Romboidi"],sec:["Flessori cervicali profondi","Erettori toracici"],
+    steps:["Mettiti in piedi con schiena, glutei e talloni a contatto con il muro. Testa appoggiata.","Porta le braccia piegate a 90° contro il muro — posizione 'goalpost'. Gomiti e polsi toccano il muro.","Fai scivolare le braccia verso l'alto lungo il muro, cercando di mantenere polsi e gomiti a contatto. Arriva il più in alto possibile senza perdere il contatto.","Scendi lentamente alla posizione di partenza. La schiena non si stacca dal muro."],
+    cues:["Se il contatto si perde prima di arrivare in alto: è normale, scendi al punto in cui riesci","Questo esercizio rivela la rigidità toracica — non forzare il ROM","La testa rimane appoggiata al muro — non proiettarla in avanti"],
+    err:["Iperestendere la lombare per compensare la rigidità toracica","Alzare i gomiti staccandoli dal muro — il ROM diventa fasullo","Muoversi troppo velocemente"],
+    yt:"https://www.youtube.com/results?search_query=wall+angel+exercise+tutorial+posture",
+    ytL:"Wall Angel — Tutorial Postura",ytC:"Cerca: 'wall angel exercise posture thoracic'"},
+  WA4:{name:"Rotazione Spalla con Manubrio",dose:"1×12 per lato — 2 kg",sess:"Riscaldamento A",
+    muscles:["Infraspinato","Piccolo rotondo","Sottoscapolare"],sec:["Deltoide posteriore"],
+    steps:["Sdraiati su un fianco, gomito piegato a 90°, braccio appoggiato sull'addome.","Tieni un manubrio leggerissimo (2 kg). Il gomito rimane fisso contro il fianco.","Ruota il braccio verso l'esterno portando il manubrio verso il soffitto (extrarotazione).","Torna lentamente alla posizione iniziale. Esegui tutte le rep, poi cambia lato."],
+    cues:["Il gomito non si stacca mai dal fianco — è il perno del movimento","Movimento lento e controllato — attivazione, non forza","2 kg è sufficiente — questo non è un esercizio di massa"],
+    err:["Peso troppo alto — i rotatori della cuffia sono piccoli e vulnerabili","Gomito che si sposta — perde l'isolamento dei rotatori","Oscillare il busto per aumentare il ROM"],
+    yt:"https://www.youtube.com/results?search_query=external+rotation+rotator+cuff+exercise+lying",
+    ytL:"Rotazione Esterna Cuffia Rotatori",ytC:"Cerca: 'external rotation rotator cuff lying tutorial'"},
+  WB1:{name:"Foam Rolling Colonna Toracica",dose:"2 minuti — non zona cervicale",sess:"Riscaldamento B",
+    muscles:["Erettori spinali toracici","Mobilità segmentale T1-T12"],sec:["Intercostali","Romboidi"],
+    steps:["Posiziona il foam roller perpendicolare alla schiena, all'altezza della zona toracica (tra le scapole).","Appoggia la testa sulle mani intrecciate. Ginocchia piegate, piedi a terra.","Fai rotolare lentamente dalla zona medio-toracica fino alla zona alta, fermandoti sui punti di tensione per 20–30 secondi.","NON portare il roller sulla zona cervicale (collo) o lombare — solo zona toracica."],
+    cues:["Fermati sui punti di tensione — non rotolare velocemente","Respira profondamente mentre sei fermo su un punto rigido","Lascia che la gravità faccia il lavoro — non forzare"],
+    err:["Portare il roller sul collo — rischio cervicale diretto","Iperestendere la lombare per compensare la rigidità toracica","Trattenere il respiro sui punti di tensione"],
+    yt:"https://www.youtube.com/results?search_query=thoracic+spine+foam+rolling+tutorial",
+    ytL:"Foam Rolling Colonna Toracica",ytC:"Cerca: 'thoracic spine foam rolling upper back'"},
+  WB2:{name:"Cat-Cow Lento (Focus Toracico)",dose:"2×10 respiri — lento",sess:"Riscaldamento B",
+    muscles:["Erettori spinali","Multifido lombare"],sec:["Retti addominali","Diaframma"],
+    steps:["In quadrupedia: mani sotto le spalle, ginocchia sotto le anche.","COW: inspira profondamente e lascia che la schiena scenda verso il pavimento, aprendo il petto verso il basso e alzando la testa con delicatezza.","CAT: espira e arrotola la schiena verso il soffitto, portando il mento verso il petto. Senti ogni vertebra separarsi.","Rallenta al massimo — ogni ciclo dovrebbe durare almeno 4–5 secondi."],
+    cues:["La transizione deve essere lentissima — vertebra per vertebra","Concentrati sulla zona toracica (petto), non solo sulla lombare","Sincronizza il respiro con il movimento — è la chiave"],
+    err:["Muoversi troppo velocemente — perde la mobilità segmentale","Muovere solo la lombare ignorando la zona toracica","Trattenere il respiro"],
+    yt:"https://www.youtube.com/results?search_query=cat+cow+thoracic+mobility+slow+tutorial",
+    ytL:"Cat-Cow Mobilità Toracica",ytC:"Cerca: 'cat cow thoracic spine mobility tutorial'"},
+  WB3:{name:"Dislocazioni con Banda Elastica",dose:"2×12 — ROM progressivo",sess:"Riscaldamento B",
+    muscles:["Capsule articolari della spalla","Deltoide anteriore e posteriore"],sec:["Pettorali","Romboidi"],
+    steps:["Tieni una banda elastica lunga davanti a te, presa larga, braccia distese.","Portala sopra la testa lentamente, descrivendo un arco completo dietro la testa e fino ai glutei.","Torna nella direzione opposta con lo stesso controllo. Questo è 1 ripetizione.","Se senti tensione eccessiva: allarga la presa. Il ROM si amplia progressivamente."],
+    cues:["Inizia con la presa molto larga — più stringa man mano che aumenta la flessibilità","Il movimento deve essere completamente privo di dolore — fermati prima se senti fastidio","Schiena dritta per tutto il movimento — non iperestendere la lombare"],
+    err:["Presa troppo stretta che forza il ROM oltre la propria mobilità","Flettersi lateralmente per compensare la rigidità","Muoversi troppo velocemente"],
+    yt:"https://www.youtube.com/results?search_query=shoulder+dislocations+band+mobility+tutorial",
+    ytL:"Dislocazioni Spalla con Banda",ytC:"Cerca: 'band shoulder dislocations mobility tutorial'"},
+  WB4:{name:"Lat Stretch al Rack",dose:"30 secondi per lato",sess:"Riscaldamento B",
+    muscles:["Latissimus dorsi","Dentato anteriore"],sec:["Intercostali","Quadrato dei lombi"],
+    steps:["Posizionati di fianco a un rack o un palo verticale. Afferra il rack con la mano più vicina all'altezza del fianco.","Fai un passo laterale lontano dal rack, abbassando i fianchi di lato e verso il basso. Il braccio rimane esteso.","Senti lo stretch lungo tutto il fianco, dal bacino fino all'ascella. Respira profondamente.","Mantieni 30 secondi. Cambia lato."],
+    cues:["Il braccio rimane quasi completamente esteso — non piegare il gomito","Lascia scendere i fianchi — il peso del corpo crea lo stretch","Respira espandendo le costole verso il soffitto durante lo stretch"],
+    err:["Flettere il gomito — dimezza l'effetto sullo stretch del dorsale","Non abbassare i fianchi — lo stretch diventa superficiale","Trattenere il respiro"],
+    yt:"https://www.youtube.com/results?search_query=lat+stretch+rack+tutorial+lats",
+    ytL:"Lat Stretch al Rack",ytC:"Cerca: 'lat stretch rack side bend tutorial'"},
+  WB5:{name:"Chin Tuck (Retrazione Cervicale)",dose:"2×10 — lento e preciso",sess:"Riscaldamento B",
+    muscles:["Flessori cervicali profondi","Longus colli"],sec:["Stabilizzatori cervicali profondi"],
+    steps:["In piedi o seduto. Testa in posizione neutra, occhi dritti davanti.","Porta il mento indietro come se volessi fare un 'doppio mento'. NON abbassare il mento — il movimento è puramente orizzontale all'indietro.","Senti uno stretch lieve alla base del cranio e un allungamento della cervicale posteriore.","Tieni 2–3 secondi, poi rilascia lentamente. Ripeti."],
+    cues:["NON abbassare il mento — è una retrazione orizzontale, non una flessione","Immagina di spingere la testa indietro contro un muro invisibile","Lo stretch deve sentirsi alla base del cranio (sub-occipitale), non davanti al collo","Eseguibile ogni mattina: riduce le tensioni cervicali croniche"],
+    err:["Abbassare il mento verso il petto — biomeccanica completamente diversa","Tensione nel trapezio superiore — il movimento è sbagliato o troppo forzato","Muovere troppo la testa lateralmente"],
+    yt:"https://www.youtube.com/results?search_query=chin+tuck+cervical+retraction+tutorial+posture",
+    ytL:"Chin Tuck — Retrazione Cervicale",ytC:"Cerca: 'chin tuck cervical retraction posture fix'"},
+  WC1:{name:"Hip Flexor Stretch 90/90",dose:"60 secondi per lato",sess:"Riscaldamento C",
+    muscles:["Ileopsoas","Retto femorale"],sec:["Adduttori","Rotatori dell'anca"],
+    steps:["Siediti a terra con entrambe le gambe piegate a 90° — una davanti, una di lato. Questa è la posizione '90/90'.","Raddrizza la schiena. Il ginocchio anteriore è davanti a te, il piede posteriore è al tuo fianco.","Inclina lentamente il busto in avanti sopra la gamba anteriore, mantenendo la schiena dritta — senti lo stretch nel fianco e nell'anca del lato posteriore.","Mantieni 60 secondi, respira profondamente, poi cambia lato."],
+    cues:["Non arrotolare la schiena — l'inclinazione parte dall'anca, non dalla colonna","Se non riesci a stare in posizione 90/90: appoggiati a una coperta sotto il ginocchio","Respira espandendo l'addome — rilassa l'anca con ogni espirazione"],
+    err:["Arrotolare la schiena per raggiungere di più — perde lo stretch all'anca","Sollevare il ginocchio posteriore dal suolo — riduce la rotazione esterna","Affrettare il tempo — 60 secondi sono necessari per il rilascio miofasciale"],
+    yt:"https://www.youtube.com/results?search_query=90+90+hip+flexor+stretch+tutorial",
+    ytL:"90/90 Hip Flexor Stretch",ytC:"Cerca: '90 90 hip stretch tutorial mobility'"},
+  WC2:{name:"Glute Bridge con Banda",dose:"2×15 — lente, banda sulle ginocchia",sess:"Riscaldamento C",
+    muscles:["Gluteo massimo","Gluteo medio"],sec:["Bicipite femorale","Erettori (stabilizzazione)"],
+    steps:["Sdraiati supino, ginocchia piegate, piedi a terra. Posiziona una miniband sopra le ginocchia.","Spingi leggermente le ginocchia verso l'esterno contro la banda — attiva il gluteo medio.","Inspira. Espira e spingi i fianchi verso l'alto, contraendo i glutei. In cima: tibie verticali.","Tieni 1 secondo in cima, poi scendi lentamente. La lombare non iperestende."],
+    cues:["Le ginocchia spingono fuori contro la banda — attiva il gluteo medio dall'inizio","ESPIRA mentre sali — importante per il pavimento pelvico","Squeeze glutei in cima — non solo alzare i fianchi"],
+    err:["Fianchi che salgono troppo iperestendendo la lombare","Ginocchia che collassano verso l'interno (valgismo) — la banda aiuta a prevenirlo","Eseguire troppo velocemente — perde l'attivazione del gluteo"],
+    yt:"https://www.youtube.com/results?search_query=glute+bridge+resistance+band+tutorial",
+    ytL:"Glute Bridge con Banda",ytC:"Cerca: 'glute bridge resistance band activation tutorial'"},
+  WC3:{name:"Lateral Band Walk",dose:"2×12 passi per lato — miniband",sess:"Riscaldamento C",
+    muscles:["Gluteo medio","Tensore della fascia lata"],sec:["Gluteo minimo","Stabilizzatori anca"],
+    steps:["Posiziona una miniband sopra le ginocchia o intorno alle caviglie.","Posizione squat parziale (flessione anca 30°, ginocchia leggermente piegate). Schiena dritta.","Fai 12 passi laterali verso destra, mantenendo la tensione sulla banda. Poi 12 verso sinistra.","Non permettere che le ginocchia collassino verso l'interno durante i passi."],
+    cues:["Mantieni la posizione squat per tutto il movimento — non raddrizzarti tra i passi","I passi devono essere controllati — non saltare","Senti il lato esterno dell'anca bruciare — è il gluteo medio"],
+    err:["Raddrizzarsi tra i passi — perde la tensione sul gluteo medio","Passi troppo grandi che fanno perdere la tensione alla banda","Ginocchia che collassano verso l'interno"],
+    yt:"https://www.youtube.com/results?search_query=lateral+band+walk+glute+activation+tutorial",
+    ytL:"Lateral Band Walk",ytC:"Cerca: 'lateral band walk glute med activation'"},
+  WC4:{name:"World's Greatest Stretch",dose:"5 ripetizioni per lato",sess:"Riscaldamento C",
+    muscles:["Hip flexor","Adduttori","Rotatori dell'anca","Colonna toracica"],sec:["Femorali","Spalla"],
+    steps:["Parti in posizione di affondo: piede sinistro avanti, ginocchio destro a terra.","Porta la mano sinistra al suolo (lato del piede avanti) e ruota il busto verso sinistra aprendo il braccio destro verso il soffitto. Senti la rotazione toracica.","Riporta la mano destra al suolo. Poi porta il piede sinistro al petto e raddrizza la gamba sinistra (stretch femorali). Mantieni 2\".","Torna alla posizione di affondo. Ripeti 5 volte, poi cambia lato."],
+    cues:["È un esercizio complesso — eseguilo lentamente la prima volta","Ogni fase ha un focus diverso: anca, rotazione toracica, femorali","Non affrettare — questo è probabilmente il warm-up più completo che esista"],
+    err:["Muoversi troppo velocemente — perde i benefici di mobilità di ogni fase","Non aprire completamente la rotazione toracica nella fase di twist","Piede che non rimane piatto a terra durante le transizioni"],
+    yt:"https://www.youtube.com/results?search_query=world+greatest+stretch+tutorial+mobility",
+    ytL:"World's Greatest Stretch",ytC:"Cerca: 'worlds greatest stretch tutorial step by step'"},
+  WC5:{name:"Squat a Corpo Libero Lento",dose:"2×10 — risveglio articolare",sess:"Riscaldamento C",
+    muscles:["Quadricipite","Gluteo massimo","Bicipite femorale"],sec:["Erettori","Core","Stabilizzatori caviglia"],
+    steps:["Piedi alla larghezza delle anche o leggermente più larghi. Punte dei piedi leggermente verso l'esterno.","Scendi lentamente in 3 secondi, mandando le anche indietro e le ginocchia in linea con i piedi.","Raggiungi il ROM confortabile (non necessariamente parallelo). Mantieni il petto aperto e la schiena dritta.","Risali in 1 secondo. Questo non è un esercizio di forza — è mobilità e lubrificazione articolare."],
+    cues:["Lentissimo in discesa — stai riscaldando le articolazioni, non allenando","Immagina di sederti su una sedia lontana — le anche vanno indietro","Talloni a terra per tutto il movimento"],
+    err:["Eseguirlo velocemente come se fosse un set di forza — non è il momento","Talloni che si sollevano — mancanza di mobilità caviglia, lavora sul ROM progressivamente","Intrarotazione delle ginocchia — le ginocchia seguono le punte dei piedi"],
+    yt:"https://www.youtube.com/results?search_query=bodyweight+squat+slow+tutorial+mobility",
+    ytL:"Squat Corpo Libero — Risveglio Articolare",ytC:"Cerca: 'bodyweight squat mobility warm up tutorial'"}
+};
+
+const WARMUP_PLAN = {
+  A:[{id:'WA1',dose:'2 SETS × 15 REPS'},{id:'WA2',dose:'1 SET × 10 PER LETTERA'},{id:'WA3',dose:'2 SETS × 10 REPS'},{id:'WA4',dose:'1 SET × 12 PER LATO · 2 KG'}],
+  B:[{id:'WB1',dose:'2 MINUTI · ZONA TORACICA'},{id:'WB2',dose:'2 SETS × 10 RESPIRI'},{id:'WB3',dose:'2 SETS × 12 REPS'},{id:'WB4',dose:'30 SECONDI PER LATO'},{id:'WB5',dose:'2 SETS × 10 REPS'}],
+  C:[{id:'WC1',dose:'60 SECONDI PER LATO'},{id:'WC2',dose:'2 SETS × 15 REPS'},{id:'WC3',dose:'2 SETS × 12 PER LATO'},{id:'WC4',dose:'5 REPS PER LATO'},{id:'WC5',dose:'2 SETS × 10 REPS'}]
+};
+
+function renderWarmup(sess){
+  const plan = WARMUP_PLAN[sess];
+  const container = document.getElementById('warm'+sess);
+  if(!container) return;
+
+  const chips = plan.map((item,idx)=>{
+    const ex = WX[item.id];
+    return `<div class="w-chip" onclick="showWarmEx('${item.id}')" data-idx="${idx}">
+      <div class="w-chip-name">${ex.name}</div>
+      <div class="w-chip-dose">${item.dose}</div>
+    </div>`;
+  }).join('');
+
+  const dots = plan.map((_,i)=>
+    `<div class="w-dot${i===0?' on':''}" id="dot_${sess}_${i}"></div>`
+  ).join('');
+
+  container.innerHTML = `
+    <div class="warmup-title">PRE SESSION</div>
+    <div class="w-scroll" id="wscroll_${sess}">${chips}</div>
+    <div class="w-dots" id="wdots_${sess}">${dots}</div>`;
+
+  const scrollEl = document.getElementById('wscroll_'+sess);
+  scrollEl.addEventListener('scroll',()=>{
+    const chipW = scrollEl.querySelector('.w-chip').offsetWidth + 10;
+    const active = Math.min(Math.round(scrollEl.scrollLeft / chipW), plan.length - 1);
+    document.querySelectorAll(`#wdots_${sess} .w-dot`).forEach((d,i)=>{
+      d.classList.toggle('on', i === active);
+    });
+  },{passive:true});
+}
+
+
+function showWarmEx(id){
+  const ex = WX[id]; if(!ex) return;
+  document.getElementById('mSess').textContent = ex.sess;
+  document.getElementById('mName').textContent = ex.name;
+  document.getElementById('mBody').innerHTML = `
+    <div class="m-sec"><div class="m-lbl">Muscoli coinvolti</div>
+      <div class="m-tags">
+        ${ex.muscles.map(m=>`<span class="m-tag mt-p">${m}</span>`).join('')}
+        ${ex.sec.map(m=>`<span class="m-tag mt-s">${m}</span>`).join('')}
+      </div></div>
+    <div class="m-sec"><div class="m-lbl">Come eseguirlo</div>
+      <ul class="m-steps">
+        ${ex.steps.map((s,i)=>`<li><span class="snum">${i+1}</span><span>${s}</span></li>`).join('')}
+      </ul></div>
+    <div class="m-sec"><div class="m-lbl">Cue tecnici</div>
+      <div class="m-cues">${ex.cues.map(c=>`<p>${c}</p>`).join('')}</div></div>
+    <div class="m-sec"><div class="m-lbl">Errori da evitare</div>
+      <ul class="m-errs">${ex.err.map(e=>`<li>${e}</li>`).join('')}</ul></div>
+    <div class="m-sec"><div class="m-lbl">Video YouTube</div>
+      <a href="${ex.yt}" target="_blank" rel="noopener" class="yt-link">
+        <div class="yt-ic">▶</div>
+        <div><div class="yt-lbl">${ex.ytL}</div><div class="yt-ch">${ex.ytC}</div></div>
+        <span style="color:var(--txt-3);margin-left:auto">↗</span>
+      </a></div>`;
+  document.getElementById('ov').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+initTheme();
+loadDB();
+renderSession('A');
+renderSession('B');
+renderSession('C');
+renderWarmup('A');
+renderWarmup('B');
+renderWarmup('C');
+updateProgress();
+updateBadges();
+updateStats();
+</script>
+</body>
+</html>
