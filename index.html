@@ -193,6 +193,43 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
 .progress-fill.blue{ background:linear-gradient(90deg,#1e4a6a,var(--blue)); }
 .progress-fill.green{ background:linear-gradient(90deg,#1a4a2a,var(--green)); }
 
+/* ── CHRONOMETER ── */
+.chrono-bar{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  margin-top:2px;
+}
+.chrono-display{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:2px;
+  color:var(--txt-3);
+  cursor:pointer;
+  transition:color 0.2s;
+  user-select:none;
+  -webkit-user-select:none;
+  padding:2px 4px;
+  border-radius:4px;
+}
+.chrono-display.running{ color:var(--gold); }
+.chrono-reset{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--txt-3);
+  cursor:pointer;
+  background:transparent;border:1px solid var(--bdr);
+  border-radius:4px;padding:3px 7px;
+  transition:all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.chrono-reset:hover{ border-color:var(--gold-d);color:var(--gold); }
+.chrono-hint{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--txt-3);
+  margin-right:auto;
+}
+.chrono-hint.running{ color:var(--lbl-color); }
+
 /* ══════════════════════════════════════════════════════
    WARMUP
 ══════════════════════════════════════════════════════ */
@@ -625,6 +662,11 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
   <div class="progress-wrap" style="--prog-color:var(--gold)">
     <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctA">0%</span></div>
     <div class="progress-bar"><div class="progress-fill" id="barA" style="width:0%"></div></div>
+    <div class="chrono-bar">
+      <span class="chrono-hint" id="chronoHint">TAP TO START</span>
+      <span class="chrono-display" id="chronoDisplay" onclick="chronoToggle()" title="Tap per avviare/fermare">00:00</span>
+      <button class="chrono-reset" onclick="chronoReset()" title="Azzera">R</button>
+    </div>
   </div>
   <div class="warmup">
     <div id="warmA"></div>
@@ -645,6 +687,11 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
   <div class="progress-wrap" style="--prog-color:var(--blue)">
     <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctB">0%</span></div>
     <div class="progress-bar"><div class="progress-fill blue" id="barB" style="width:0%"></div></div>
+    <div class="chrono-bar">
+      <span class="chrono-hint" id="chronoHintB">TAP TO START</span>
+      <span class="chrono-display" onclick="chronoToggle()" title="Tap per avviare/fermare">00:00</span>
+      <button class="chrono-reset" onclick="chronoReset()" title="Azzera">R</button>
+    </div>
   </div>
   <div class="warmup">
     <div id="warmB"></div>
@@ -665,6 +712,11 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
   <div class="progress-wrap" style="--prog-color:var(--green)">
     <div class="progress-label"><span>SESSION PROGRESS</span><span id="pctC">0%</span></div>
     <div class="progress-bar"><div class="progress-fill green" id="barC" style="width:0%"></div></div>
+    <div class="chrono-bar">
+      <span class="chrono-hint" id="chronoHintC">TAP TO START</span>
+      <span class="chrono-display" onclick="chronoToggle()" title="Tap per avviare/fermare">00:00</span>
+      <button class="chrono-reset" onclick="chronoReset()" title="Azzera">R</button>
+    </div>
   </div>
   <div class="warmup">
     <div id="warmC"></div>
@@ -1380,6 +1432,59 @@ function showWarmEx(id){
       </a></div>`;
   document.getElementById('ov').classList.add('on');
   document.body.style.overflow='hidden';
+}
+
+// ══════════════════════════════════════════════════════
+// CHRONOMETER — persists across tab switches
+// ══════════════════════════════════════════════════════
+let chronoSeconds = 0;
+let chronoInterval = null;
+let chronoRunning = false;
+
+function chronoPad(n){ return String(n).padStart(2,'0'); }
+
+function chronoFormat(s){
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return chronoPad(m) + ':' + chronoPad(sec);
+}
+
+function chronoRender(){
+  const t = chronoFormat(chronoSeconds);
+  // update every visible chrono display
+  document.querySelectorAll('.chrono-display').forEach(el=>{
+    el.textContent = t;
+    el.classList.toggle('running', chronoRunning);
+  });
+  // update hint labels
+  const hint = chronoRunning ? 'IN CORSO' : (chronoSeconds > 0 ? 'IN PAUSA' : 'TAP TO START');
+  document.querySelectorAll('.chrono-hint').forEach(el=>{
+    el.textContent = hint;
+    el.classList.toggle('running', chronoRunning);
+  });
+}
+
+function chronoToggle(){
+  if(chronoRunning){
+    clearInterval(chronoInterval);
+    chronoInterval = null;
+    chronoRunning = false;
+  } else {
+    chronoInterval = setInterval(()=>{
+      chronoSeconds++;
+      chronoRender();
+    }, 1000);
+    chronoRunning = true;
+  }
+  chronoRender();
+}
+
+function chronoReset(){
+  clearInterval(chronoInterval);
+  chronoInterval = null;
+  chronoRunning = false;
+  chronoSeconds = 0;
+  chronoRender();
 }
 
 // ══════════════════════════════════════════════════════
