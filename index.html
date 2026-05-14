@@ -134,7 +134,7 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
 /* ══════════════════════════════════════════════════════
    PANELS
 ══════════════════════════════════════════════════════ */
-.panel{display:none;padding:20px 16px 40px;}
+.panel{display:none;padding:20px 16px 80px;}
 .panel.on{display:block;}
 
 /* ══════════════════════════════════════════════════════
@@ -210,6 +210,16 @@ h1,h2,h3,.condensed{font-family:'Barlow Condensed',sans-serif;}
   border-radius:4px;
 }
 .chrono-display.running{ color:var(--gold); }
+
+/* color states override */
+.chrono-display.state-white{ color:#ffffff; }
+.chrono-display.state-green{ color:var(--green-l); }
+.chrono-display.state-gold { color:var(--gold); }
+
+/* blinking colon span — only flashes when .blink class is present */
+.chrono-sep{ display:inline-block; }
+@keyframes blink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+.chrono-display.running .chrono-sep{ animation:blink 1s step-end infinite; }
 .chrono-reset{
   font-family:'Barlow Condensed',sans-serif;
   font-size:9px;font-weight:900;letter-spacing:2px;
@@ -1099,6 +1109,7 @@ function editKey(e,id){ if(e.key==='Enter'||e.key==='Escape') commitEdit(id); }
 // DONE TOGGLE
 // ══════════════════════════════════════════════════════
 function toggleDone(id){
+  if(window.navigator.vibrate) window.navigator.vibrate(12);
   const isDone = g(id+'_done') === '1';
   s(id+'_done', isDone ? '0' : '1');
   const card = document.getElementById('card_'+id);
@@ -1435,6 +1446,36 @@ function showWarmEx(id){
 }
 
 // ══════════════════════════════════════════════════════
+// WAKE LOCK — keeps screen on while chronometer runs
+// ══════════════════════════════════════════════════════
+let wakeLockSentinel = null;
+
+async function wakeLockRequest(){
+  if(!('wakeLock' in navigator)) return; // API not available
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    // Re-acquire if page becomes visible again (e.g. returning from background)
+    document.addEventListener('visibilitychange', wakeLockReacquire);
+  } catch(e) {
+    // Permission denied or not supported — fail silently
+  }
+}
+
+async function wakeLockReacquire(){
+  if(chronoRunning && document.visibilityState === 'visible'){
+    await wakeLockRequest();
+  }
+}
+
+function wakeLockRelease(){
+  if(wakeLockSentinel){
+    wakeLockSentinel.release().catch(()=>{});
+    wakeLockSentinel = null;
+  }
+  document.removeEventListener('visibilitychange', wakeLockReacquire);
+}
+
+// ══════════════════════════════════════════════════════
 // CHRONOMETER — persists across tab switches
 // ══════════════════════════════════════════════════════
 let chronoSeconds = 0;
@@ -1446,18 +1487,38 @@ function chronoPad(n){ return String(n).padStart(2,'0'); }
 function chronoFormat(s){
   const m = Math.floor(s / 60);
   const sec = s % 60;
-  return chronoPad(m) + ':' + chronoPad(sec);
+  // wrap colon in a span so CSS can target it for blinking
+  return chronoPad(m) + '<span class="chrono-sep">:</span>' + chronoPad(sec);
+}
+
+function chronoColorState(s){
+  if(s < 60)  return 'state-white';
+  if(s < 90)  return 'state-green';
+  return 'state-gold';
+}
+
+function chronoHintText(s){
+  if(!chronoRunning && s === 0) return 'TAP TO START';
+  if(!chronoRunning)            return 'IN PAUSA';
+  if(s < 60)  return 'RECUPERO BREVE';
+  if(s < 90)  return 'RECUPERO OTTIMALE';
+  return 'RECUPERO COMPLETO';
 }
 
 function chronoRender(){
   const t = chronoFormat(chronoSeconds);
-  // update every visible chrono display
+  const state = chronoColorState(chronoSeconds);
+  const hint  = chronoHintText(chronoSeconds);
+
   document.querySelectorAll('.chrono-display').forEach(el=>{
-    el.textContent = t;
+    el.innerHTML = t;
+    // toggle running class (drives blink animation)
     el.classList.toggle('running', chronoRunning);
+    // remove old colour states, apply current
+    el.classList.remove('state-white','state-green','state-gold');
+    if(chronoRunning || chronoSeconds > 0) el.classList.add(state);
   });
-  // update hint labels
-  const hint = chronoRunning ? 'IN CORSO' : (chronoSeconds > 0 ? 'IN PAUSA' : 'TAP TO START');
+
   document.querySelectorAll('.chrono-hint').forEach(el=>{
     el.textContent = hint;
     el.classList.toggle('running', chronoRunning);
@@ -1465,25 +1526,30 @@ function chronoRender(){
 }
 
 function chronoToggle(){
+  if(window.navigator.vibrate) window.navigator.vibrate(12);
   if(chronoRunning){
     clearInterval(chronoInterval);
     chronoInterval = null;
     chronoRunning = false;
+    wakeLockRelease();
   } else {
     chronoInterval = setInterval(()=>{
       chronoSeconds++;
       chronoRender();
     }, 1000);
     chronoRunning = true;
+    wakeLockRequest();
   }
   chronoRender();
 }
 
 function chronoReset(){
+  if(window.navigator.vibrate) window.navigator.vibrate(12);
   clearInterval(chronoInterval);
   chronoInterval = null;
   chronoRunning = false;
   chronoSeconds = 0;
+  wakeLockRelease();
   chronoRender();
 }
 
